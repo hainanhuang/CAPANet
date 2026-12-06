@@ -1,0 +1,1010 @@
+{
+  "schema_version": 1,
+  "archive_id": "proposal-20261204",
+  "captured_at": "2026-12-04T17:20:35.622529+08:00",
+  "snapshot_kind": "current_working_tree_materials_for_proposal_retention",
+  "purpose": "internal_retention_only_excluded_from_final_thesis",
+  "source_roots": [
+    "CAPANet",
+    "proposal",
+    "research",
+    "references",
+    "assets"
+  ],
+  "extra_sources": [
+    "README.md",
+    ".gitignore",
+    "thesis/archive/legacy-evidence/onnx_probe_20261126.json"
+  ],
+  "excluded_files": [
+    "CAPANet/basicsr/archs/__pycache__/capanet_arch.cpython-311.pyc",
+    "CAPANet/basicsr/utils/__pycache__/registry.cpython-311.pyc"
+  ],
+  "file_count": 161,
+  "total_bytes": 72656118,
+  "missing_artifacts": [
+    {
+      "kind": "trained_weights",
+      "status": "not_found_in_source_roots",
+      "note": "Author has confirmed weights exist; no local path supplied or checkpoint collected."
+    },
+    {
+      "kind": "raw_training_and_evaluation_logs",
+      "status": "not_found_in_source_roots"
+    },
+    {
+      "kind": "environment_lock_and_training_revision",
+      "status": "not_established",
+      "note": "requirements.txt/setup.py are included; they do not establish the historical runtime."
+    }
+  ],
+  "result_to_run_mapping": "not_verified",
+  "files": [
+    {
+      "source_path": ".gitignore",
+      "archive_path": "snapshot/.gitignore",
+      "bytes": 792,
+      "sha256": "4c966b0bcb9922d18794c2b1a1066a7b81ecd3a37944433a5a4dcdc0e18362fa"
+    },
+    {
+      "source_path": "CAPANet/LICENSE.txt",
+      "archive_path": "snapshot/CAPANet/LICENSE.txt",
+      "bytes": 11350,
+      "sha256": "5447872f21ddc29dc0dc060d5c885513c01c904e9da9931bba69898a6fb4d415"
+    },
+    {
+      "source_path": "CAPANet/README.md",
+      "archive_path": "snapshot/CAPANet/README.md",
+      "bytes": 6058,
+      "sha256": "18732839d59679851b67d4d31cd3d6cd144ffe94ffd6fcbcce229f5c32811404"
+    },
+    {
+      "source_path": "CAPANet/VERSION",
+      "archive_path": "snapshot/CAPANet/VERSION",
+      "bytes": 6,
+      "sha256": "b99b4c7cdf236f59bc9f65d963deaecae3b16a7dad87939cacb9057f7664daee"
+    },
+    {
+      "source_path": "CAPANet/basicsr/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/__init__.py",
+      "bytes": 286,
+      "sha256": "739ab81122358d967e8e7598f80ceecb7a5fdcd2757b32e2d128582357966f46"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/__init__.py",
+      "bytes": 884,
+      "sha256": "ab6732627bfc3686be12a856894eb85a797714320871f81a921babdb87b9689b"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/arch_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/arch_util.py",
+      "bytes": 11348,
+      "sha256": "be2cec6482fba5455cc1f03ff40da84a89e27feadf886018a4fa7b97b8a1bb55"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/capanet_arch.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/capanet_arch.py",
+      "bytes": 50780,
+      "sha256": "b27252b34eccdf5f3baf730ebb3097c5e51161518af9a169f778959ece7ccb26"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/catanet_arch.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/catanet_arch.py",
+      "bytes": 47,
+      "sha256": "8ae82ba887092ec66a7b1464e9860a68bf5f5137d1849ef5426cf5b3f1166376"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/discriminator_arch.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/discriminator_arch.py",
+      "bytes": 6813,
+      "sha256": "e7d403d3c21edc4e3ff40dd0bae5a204fc0a40d4ac04e67635fed87ff2ed4445"
+    },
+    {
+      "source_path": "CAPANet/basicsr/archs/vgg_arch.py",
+      "archive_path": "snapshot/CAPANet/basicsr/archs/vgg_arch.py",
+      "bytes": 6142,
+      "sha256": "b9e884da14174550b13218c3a89f9babf221ede5a318e0ef899f5f8c5a4507d3"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/__init__.py",
+      "bytes": 4332,
+      "sha256": "b647c2dcf6fee6a4bdaa2894d2a094e39dc0cac6e1baae479ebba3931af81989"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/data_sampler.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/data_sampler.py",
+      "bytes": 1639,
+      "sha256": "4a9c7ab4a2da7c48cce87c5ee9b2022a7400a559fb37d895b5797a5b0a7527c6"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/data_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/data_util.py",
+      "bytes": 11824,
+      "sha256": "8986941bb0930db52b2a71dbce5ae2d12856ed6ad19ba7a69a33739aca35c78e"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/degradations.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/degradations.py",
+      "bytes": 28194,
+      "sha256": "a417d41c6854099d6d932455e036682eb64a6f4b4eb549f5157038a023e5cc60"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/ffhq_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/ffhq_dataset.py",
+      "bytes": 3023,
+      "sha256": "8ad5c08f2dd09c467c63a175b1d28f5b3bada65ce2b7bdc284a24d5bed3cf4f7"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/paired_image_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/paired_image_dataset.py",
+      "bytes": 5177,
+      "sha256": "6e5f6fd7348f4e65c5748b827c61ad569708cc70f2d01c5364de5b5713f57f11"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/prefetch_dataloader.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/prefetch_dataloader.py",
+      "bytes": 3137,
+      "sha256": "d1d12d4e50eaaaa9a87cd9036c9b0c784df45417470c413417a528c5977d21d4"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/realesrgan_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/realesrgan_dataset.py",
+      "bytes": 8750,
+      "sha256": "6d26cdf76a5505836be997000ac1d028083253d54482903c255b0b23b4a7e445"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/realesrgan_paired_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/realesrgan_paired_dataset.py",
+      "bytes": 4974,
+      "sha256": "c750cff680fe83efa31993c9a606636a2d08bd55020ddce11e4af0ab309a6afe"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/reds_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/reds_dataset.py",
+      "bytes": 15157,
+      "sha256": "60138aad90efe9e460650d2398ad12ac81682604975b50b49c74aa0a0d5c47a5"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/single_image_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/single_image_dataset.py",
+      "bytes": 2690,
+      "sha256": "2be5fe934ddc0e317192952def65dd52fc54564c23a2c91fad94abb3a7a78ac5"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/transforms.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/transforms.py",
+      "bytes": 6225,
+      "sha256": "864179b5e66180bef18212909ddc7f20a07dd3784c9881ffae1984ea7ae9294d"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/video_test_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/video_test_dataset.py",
+      "bytes": 12017,
+      "sha256": "8de171d5f5fdf6e1a436222ae34e221a8d89c73aaf3df9ccd098121a3a01f525"
+    },
+    {
+      "source_path": "CAPANet/basicsr/data/vimeo90k_dataset.py",
+      "archive_path": "snapshot/CAPANet/basicsr/data/vimeo90k_dataset.py",
+      "bytes": 6945,
+      "sha256": "1c85a9fe5c394274ff295487740b8d9cfe0f84cf42f10060eb269ff33e958567"
+    },
+    {
+      "source_path": "CAPANet/basicsr/losses/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/losses/__init__.py",
+      "bytes": 1149,
+      "sha256": "cb11050a7898a5342b853bbdf3dd26e033e875ae6dcef89f7155e2aaeda0498f"
+    },
+    {
+      "source_path": "CAPANet/basicsr/losses/basic_loss.py",
+      "archive_path": "snapshot/CAPANet/basicsr/losses/basic_loss.py",
+      "bytes": 9246,
+      "sha256": "9f83c274048c02f85dfd8d7933c491d20208a7ee92ac0cd49f272ab5ce3980d7"
+    },
+    {
+      "source_path": "CAPANet/basicsr/losses/gan_loss.py",
+      "archive_path": "snapshot/CAPANet/basicsr/losses/gan_loss.py",
+      "bytes": 7486,
+      "sha256": "fc138fef2d9b327dc30e63a7c6e810b069c526693986a0b893d75354fa7aa8c7"
+    },
+    {
+      "source_path": "CAPANet/basicsr/losses/loss_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/losses/loss_util.py",
+      "bytes": 4772,
+      "sha256": "3c2f14116d9cef38755eaa98e3b71e384b6ef3291296a32f494d22fc2c550972"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/README.md",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/README.md",
+      "bytes": 1885,
+      "sha256": "f53649b04d8456128c078398ea29e3680c1bb9e401fa434b4c6086c69670c417"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/README_CN.md",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/README_CN.md",
+      "bytes": 1885,
+      "sha256": "f53649b04d8456128c078398ea29e3680c1bb9e401fa434b4c6086c69670c417"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/__init__.py",
+      "bytes": 557,
+      "sha256": "dfd78278f2813be37159a942b30a7d0048b66f045dbea4f50ba1d1380748555b"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/fid.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/fid.py",
+      "bytes": 3209,
+      "sha256": "6d760bfb2859027cf97a94ee4dacc47cfb1e1f04b0a4499dd50f3fbefbbdfdaf"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/metric_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/metric_util.py",
+      "bytes": 1268,
+      "sha256": "3425490552cffbf0cef4e2bcc95d940f5abd08558dff3c45e37c913b3dceaefc"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/niqe.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/niqe.py",
+      "bytes": 8356,
+      "sha256": "d8052aa4617d2c0f7712f1871078d0244209481aa00cfce8a9ce1998f83a0088"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/niqe_pris_params.npz",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/niqe_pris_params.npz",
+      "bytes": 11850,
+      "sha256": "2a7c182a68c9e7f1b2e2e5ec723279d6f65d912b6fcaf37eb2bf03d7367c4296"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/psnr_ssim.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/psnr_ssim.py",
+      "bytes": 8488,
+      "sha256": "a200af6ca76a2370f57a1f7176463796d72dc67578fb4bd1b1fe368a78c5d285"
+    },
+    {
+      "source_path": "CAPANet/basicsr/metrics/test_metrics/test_psnr_ssim.py",
+      "archive_path": "snapshot/CAPANet/basicsr/metrics/test_metrics/test_psnr_ssim.py",
+      "bytes": 2598,
+      "sha256": "a08d3e88a3f2d017725c19946d93beb7c72ab4778eb39b60a30d2825e054e777"
+    },
+    {
+      "source_path": "CAPANet/basicsr/models/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/models/__init__.py",
+      "bytes": 1011,
+      "sha256": "9d3d501c91e71a03e2fe3cb0ff0bc8293fe461e4a38c561032f33ed227a33895"
+    },
+    {
+      "source_path": "CAPANet/basicsr/models/base_model.py",
+      "archive_path": "snapshot/CAPANet/basicsr/models/base_model.py",
+      "bytes": 16438,
+      "sha256": "b420ec2435582331a05b03bdb8c94f88e65b6212685f9f3edcf586af33c7436f"
+    },
+    {
+      "source_path": "CAPANet/basicsr/models/capanet_model.py",
+      "archive_path": "snapshot/CAPANet/basicsr/models/capanet_model.py",
+      "bytes": 11567,
+      "sha256": "fb9730e520fd7f0a6b89bc32977a2d8d32d0a739f1a9b55697323ddea44840a5"
+    },
+    {
+      "source_path": "CAPANet/basicsr/models/catanet_model.py",
+      "archive_path": "snapshot/CAPANet/basicsr/models/catanet_model.py",
+      "bytes": 48,
+      "sha256": "4268d852c39010614478f68cbe401831a0bd4626a4928d3180c616f8021ab90b"
+    },
+    {
+      "source_path": "CAPANet/basicsr/models/lr_scheduler.py",
+      "archive_path": "snapshot/CAPANet/basicsr/models/lr_scheduler.py",
+      "bytes": 3956,
+      "sha256": "44b5639fa1ee8a15628134e653a31931d961c4f9650088bb5ec26cb6ae404c34"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/dcn/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/dcn/__init__.py",
+      "bytes": 306,
+      "sha256": "7e3a858cd37a3911d025650e5cf08ea2e711bd99089169a2d030f946a32a95ef"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/dcn/deform_conv.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/dcn/deform_conv.py",
+      "bytes": 15724,
+      "sha256": "7587c2f37977dd26d6f1685e1b62766e11c87a4f1044b8cc55ce036bff96d870"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/dcn/src/deform_conv_cuda.cpp",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/dcn/src/deform_conv_cuda.cpp",
+      "bytes": 28842,
+      "sha256": "e49692ed8520073d30f970d81647dfcca8d20a89a57870b4f2bc4416d5deef59"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/dcn/src/deform_conv_cuda_kernel.cu",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/dcn/src/deform_conv_cuda_kernel.cu",
+      "bytes": 42622,
+      "sha256": "4325c0a3e6ba7c5f27ce6a1d18a2d3a66949a7e3c40bc90d87d08b999157a996"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/dcn/src/deform_conv_ext.cpp",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/dcn/src/deform_conv_ext.cpp",
+      "bytes": 7492,
+      "sha256": "3cf9ce0aaee6b7a6ac4683f06d4d043589560ef57098094140cfa53317ed25fc"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/fused_act/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/fused_act/__init__.py",
+      "bytes": 106,
+      "sha256": "65fd8361f9d39bf77d847c157ec838bec6d20a78d5f4fa0f46512dfaaa10cfb0"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/fused_act/fused_act.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/fused_act/fused_act.py",
+      "bytes": 2941,
+      "sha256": "8c944c51abcf6df20e3210547ce482aec21e5f4e8033248a7cb6f890d451091d"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/fused_act/src/fused_bias_act.cpp",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/fused_act/src/fused_bias_act.cpp",
+      "bytes": 1092,
+      "sha256": "af01fd4c86e934a164a4ee9f614ae3c8559be0e6822bbf542b7cd6c5bcb53a24"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/fused_act/src/fused_bias_act_kernel.cu",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/fused_act/src/fused_bias_act_kernel.cu",
+      "bytes": 2874,
+      "sha256": "93d4b8e98303c834e1a48b5da5e6a430e6f98853b31bf1faf3e7aa62f5ce2db8"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/upfirdn2d/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/upfirdn2d/__init__.py",
+      "bytes": 58,
+      "sha256": "41e8e4337d608b1d5e7669f2181e50cd23385796df90b0ac178fc027221a4b23"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/upfirdn2d/src/upfirdn2d.cpp",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/upfirdn2d/src/upfirdn2d.cpp",
+      "bytes": 1052,
+      "sha256": "2387a8c5b5f73230c67a13bd4107b8b7407809f3fc64902145f249ba2da7ec02"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/upfirdn2d/src/upfirdn2d_kernel.cu",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/upfirdn2d/src/upfirdn2d_kernel.cu",
+      "bytes": 11803,
+      "sha256": "9b3e77a43e6ebe12c6d6057ebe49a5052ee5739cd5fc7915ef216fb84b16dba8"
+    },
+    {
+      "source_path": "CAPANet/basicsr/ops/upfirdn2d/upfirdn2d.py",
+      "archive_path": "snapshot/CAPANet/basicsr/ops/upfirdn2d/upfirdn2d.py",
+      "bytes": 6085,
+      "sha256": "f6424eee2a6c62ea6f3a6e754da1d94d22ecbe9ee4b4f6064ab77839c16b488e"
+    },
+    {
+      "source_path": "CAPANet/basicsr/test.py",
+      "archive_path": "snapshot/CAPANet/basicsr/test.py",
+      "bytes": 1730,
+      "sha256": "31acf352d9c490e25e340188abc09b492745f5b7dc6d0e0b0ed8da037c932cf3"
+    },
+    {
+      "source_path": "CAPANet/basicsr/train.py",
+      "archive_path": "snapshot/CAPANet/basicsr/train.py",
+      "bytes": 10704,
+      "sha256": "8d5c8dab07718dfce7122d6094289dcebe75c6b9e0f1fec3c8e7abf0e6beec61"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/__init__.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/__init__.py",
+      "bytes": 1311,
+      "sha256": "33e9b5a9eb41b4f021f11a5cfd2a0315b499a0dec1cb99f8e1ecd82cdbab47b0"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/color_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/color_util.py",
+      "bytes": 7981,
+      "sha256": "485f34a21d579553ccc025f4183dda4ed519ed58243fe86b6b430569baa26319"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/diffjpeg.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/diffjpeg.py",
+      "bytes": 15666,
+      "sha256": "ac20cc17c29684b27cf08a0d0c12ad6aee3811a9333ccfc3a45dd96d29b8bbbf"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/dist_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/dist_util.py",
+      "bytes": 2899,
+      "sha256": "7c985d145f982b61f1b8367a33a366ed767ba61e6a537c97eeb8a6a4747f9df8"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/download_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/download_util.py",
+      "bytes": 3341,
+      "sha256": "659a3679c7a0fcbb1cbe035e1326571335f16dc5bdfae4e2b61efbf75cbf8fb4"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/file_client.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/file_client.py",
+      "bytes": 6014,
+      "sha256": "38ead8cfaede6c19c3262e45fbd76c5ba632479b62863135db4258932821169d"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/flow_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/flow_util.py",
+      "bytes": 6159,
+      "sha256": "90ee609c9c4e00e8383604182ea15cda6f5a6ba06bb19f0318e348f7bff85b35"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/img_process_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/img_process_util.py",
+      "bytes": 2563,
+      "sha256": "e92f3ee102bca3b7dd8f2c2b196a40c15c7cd181c782455ec4e71f4331ccd625"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/img_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/img_util.py",
+      "bytes": 8057,
+      "sha256": "f744a32d7424027b4411c86dfe990fabf57e3561e45af5dfaceb19c8b9ec3c90"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/lmdb_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/lmdb_util.py",
+      "bytes": 7148,
+      "sha256": "f8b20faf7ca6e04a8dd9091772956ed387bf8a8530625c31f22da6144ee5a8da"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/logger.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/logger.py",
+      "bytes": 7327,
+      "sha256": "89ff0adbd42919da18d18386ad0f3559c96815fd592393f8733a1bb04f21f010"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/matlab_functions.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/matlab_functions.py",
+      "bytes": 6962,
+      "sha256": "29a3a3d209ce15724202bfb01415e5d4e574e7b853090551a7938c7b78ec4975"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/misc.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/misc.py",
+      "bytes": 4655,
+      "sha256": "6ec1919367ff0812218b74018671d445cb4ec5aacc5bf583cc2ad7abe3c6ad01"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/options.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/options.py",
+      "bytes": 7417,
+      "sha256": "6bc957c6d5e9b3afd4fd23f98fc46344c10195057bd94e5d90cacf532fa62693"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/plot_util.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/plot_util.py",
+      "bytes": 2525,
+      "sha256": "c8b1d1f217983059b43ac55b3f7bd57a173b912bf4a19eec56392a9ba617cd6a"
+    },
+    {
+      "source_path": "CAPANet/basicsr/utils/registry.py",
+      "archive_path": "snapshot/CAPANet/basicsr/utils/registry.py",
+      "bytes": 2477,
+      "sha256": "6b4705b017fe4589d29603592defa6bf58c70c8936666d9c82de8485b2e4d0b5"
+    },
+    {
+      "source_path": "CAPANet/basicsr/version.py",
+      "archive_path": "snapshot/CAPANet/basicsr/version.py",
+      "bytes": 128,
+      "sha256": "b29fa2740779b61aacaea683457483e611a470116d452d3dc1c75bf6ec3fb36a"
+    },
+    {
+      "source_path": "CAPANet/datasets/README.md",
+      "archive_path": "snapshot/CAPANet/datasets/README.md",
+      "bytes": 28,
+      "sha256": "d1c46f34fccaccae58f137b4e8565af45d27e5deaa54475d9cc21e201e13b1c0"
+    },
+    {
+      "source_path": "CAPANet/options/test/test_CAPANet_x2.yml",
+      "archive_path": "snapshot/CAPANet/options/test/test_CAPANet_x2.yml",
+      "bytes": 2120,
+      "sha256": "aa1a96b2e372eb7859ced3f35901d1eb7c00734a192b5001efa938b1e8c53002"
+    },
+    {
+      "source_path": "CAPANet/options/test/test_CAPANet_x3.yml",
+      "archive_path": "snapshot/CAPANet/options/test/test_CAPANet_x3.yml",
+      "bytes": 2120,
+      "sha256": "54698555422377686fd307b058903273ed259925ac06cc96c5b2044297b169c8"
+    },
+    {
+      "source_path": "CAPANet/options/test/test_CAPANet_x4.yml",
+      "archive_path": "snapshot/CAPANet/options/test/test_CAPANet_x4.yml",
+      "bytes": 2120,
+      "sha256": "dc19e0f7ff4f987288cd78c293867cb952c27008c10eb5c5b4ecc328af5f5ae4"
+    },
+    {
+      "source_path": "CAPANet/options/train/train_CAPANet_x2_scratch.yml",
+      "archive_path": "snapshot/CAPANet/options/train/train_CAPANet_x2_scratch.yml",
+      "bytes": 2307,
+      "sha256": "13493ff10f9e476d8e875825f827bd987464b484dcfbb1b959ebcb96b75fefb6"
+    },
+    {
+      "source_path": "CAPANet/options/train/train_CAPANet_x3_finetune.yml",
+      "archive_path": "snapshot/CAPANet/options/train/train_CAPANet_x3_finetune.yml",
+      "bytes": 2300,
+      "sha256": "354a47350ed6002de3443b5166a5266cbcee0a6372b91b7125cb55b871c2cf83"
+    },
+    {
+      "source_path": "CAPANet/options/train/train_CAPANet_x4_finetune.yml",
+      "archive_path": "snapshot/CAPANet/options/train/train_CAPANet_x4_finetune.yml",
+      "bytes": 2329,
+      "sha256": "57bfdc45f027e5ff8549aab5876ef651155805331ae8f3749598d5e35fac9c5f"
+    },
+    {
+      "source_path": "CAPANet/pretrained_models/README.md",
+      "archive_path": "snapshot/CAPANet/pretrained_models/README.md",
+      "bytes": 37,
+      "sha256": "0051130f2fc7e471c55e1959c17204c76825e65cffc54b5892df780538c9216f"
+    },
+    {
+      "source_path": "CAPANet/requirements.txt",
+      "archive_path": "snapshot/CAPANet/requirements.txt",
+      "bytes": 95,
+      "sha256": "54fa421556b3956483c9bf27df8ba642df1fab537ce325431095a483f747d59d"
+    },
+    {
+      "source_path": "CAPANet/scripts/calculate_complexity.py",
+      "archive_path": "snapshot/CAPANet/scripts/calculate_complexity.py",
+      "bytes": 1520,
+      "sha256": "b76b0e95e38ca26635587a9fdf4b4b64082ea3913258f7f2e9dedc5a017fecd4"
+    },
+    {
+      "source_path": "CAPANet/scripts/make_visual_comparison.py",
+      "archive_path": "snapshot/CAPANet/scripts/make_visual_comparison.py",
+      "bytes": 2650,
+      "sha256": "50f5cc4f9ffe6374e71f6797a3d24676744e4b2c8bf6ca2ad4566f09f872d7d1"
+    },
+    {
+      "source_path": "CAPANet/scripts/plot_pareto.py",
+      "archive_path": "snapshot/CAPANet/scripts/plot_pareto.py",
+      "bytes": 1763,
+      "sha256": "f0c6ce23b9c584dcab37114b3e5cf32121ba68196233c63b56b29baa31e5799d"
+    },
+    {
+      "source_path": "CAPANet/scripts/run_all_visualizations.py",
+      "archive_path": "snapshot/CAPANet/scripts/run_all_visualizations.py",
+      "bytes": 1059,
+      "sha256": "860494aa9c40ea131c0c49db8e7ecf280ed1507be15ecc21ac8fb6b285442d59"
+    },
+    {
+      "source_path": "CAPANet/scripts/visualize_attention.py",
+      "archive_path": "snapshot/CAPANet/scripts/visualize_attention.py",
+      "bytes": 2919,
+      "sha256": "cf8354fdf3fad3b3830e172059959ec5a31f81e8e4c9526c84aef2f43fc240a6"
+    },
+    {
+      "source_path": "CAPANet/scripts/visualize_dpr.py",
+      "archive_path": "snapshot/CAPANet/scripts/visualize_dpr.py",
+      "bytes": 3106,
+      "sha256": "ba0290e6cdeec0202d15e4485e8a95644b017f60ade41bd60d1969b164277de0"
+    },
+    {
+      "source_path": "CAPANet/scripts/visualize_dynamic_r.py",
+      "archive_path": "snapshot/CAPANet/scripts/visualize_dynamic_r.py",
+      "bytes": 2971,
+      "sha256": "0834b043308323717b3606a6189cb4a5ddd90bd57191a65d0cc0ca904e04bdf2"
+    },
+    {
+      "source_path": "CAPANet/scripts/visualize_lmr.py",
+      "archive_path": "snapshot/CAPANet/scripts/visualize_lmr.py",
+      "bytes": 3159,
+      "sha256": "335854e54759edeb27c8f502183c7cedc377fd3e5d8dbdfd99b5b327c690b3b5"
+    },
+    {
+      "source_path": "CAPANet/setup.py",
+      "archive_path": "snapshot/CAPANet/setup.py",
+      "bytes": 5489,
+      "sha256": "f986ec14a7a527ddcff89a1d7c86abbd45bbcb7748d7229bb75b559b4747f97e"
+    },
+    {
+      "source_path": "CAPANet/tests/test_capanet_arch.py",
+      "archive_path": "snapshot/CAPANet/tests/test_capanet_arch.py",
+      "bytes": 8957,
+      "sha256": "d82f4d0c79fab35e78d574ff052260c7ed97126fc4ded54be95e81c067768529"
+    },
+    {
+      "source_path": "README.md",
+      "archive_path": "snapshot/README.md",
+      "bytes": 4894,
+      "sha256": "be3d78c14c48b0244fcee7cec61a7bb57c7de46b0b0991603451eda120ef9a91"
+    },
+    {
+      "source_path": "assets/figures/README.md",
+      "archive_path": "snapshot/assets/figures/README.md",
+      "bytes": 1331,
+      "sha256": "ade3bab88b99b74588c1631e84c34620cff335f492fdc5dcb078e18e8a71d910"
+    },
+    {
+      "source_path": "assets/figures/archive/slide15_shape6.png",
+      "archive_path": "snapshot/assets/figures/archive/slide15_shape6.png",
+      "bytes": 896056,
+      "sha256": "16bd4409470f1abd0364c3f9ac8dcbd9b22930f0cc43b9bbd67c7139efea32eb"
+    },
+    {
+      "source_path": "assets/figures/drawio/capanet_dpr_catanet_style.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/capanet_dpr_catanet_style.drawio",
+      "bytes": 14654,
+      "sha256": "c4baa7acbb8ad78c034ae5fec1d92a2f539debd4ad9e4a966f1863b369f2b339"
+    },
+    {
+      "source_path": "assets/figures/drawio/capanet_lmr_catanet_style.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/capanet_lmr_catanet_style.drawio",
+      "bytes": 18125,
+      "sha256": "e0d8df88ae4393dfbaf07c54d059f20280724a3f877c6fa13b83616f589cb921"
+    },
+    {
+      "source_path": "assets/figures/drawio/capanet_overall_catanet_style.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/capanet_overall_catanet_style.drawio",
+      "bytes": 562640,
+      "sha256": "7fb7d6558d7abadb3cc59d1a2de38f4778d7dc8aed65d76934557e01a640c234"
+    },
+    {
+      "source_path": "assets/figures/drawio/capanet_pfsa_catanet_style.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/capanet_pfsa_catanet_style.drawio",
+      "bytes": 13689,
+      "sha256": "f1ba3a1b10d74eebfbcd45ee2a24235c34635efc0c28daa6469cddd6a55c9ed9"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig2_lightweight_sr_timeline.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig2_lightweight_sr_timeline.drawio",
+      "bytes": 16098,
+      "sha256": "c86671f08050a4e396cb3d80838360a52b0794a44608cb7149c76be5a51916ff"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig2b_sr_paradigm_evolution.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig2b_sr_paradigm_evolution.drawio",
+      "bytes": 16307,
+      "sha256": "a9ed10b9a8ef9a61c89549ad901ffafd6701f44c0f46a948c36d1bc70da84567"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig2c_lightweight_sr_status_skeleton.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig2c_lightweight_sr_status_skeleton.drawio",
+      "bytes": 12929,
+      "sha256": "7da63342a11f0a5ae6e210d8cd4e1c73efbb32fb882477f97466e61e6793f906"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig3_capanet_research_framework.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig3_capanet_research_framework.drawio",
+      "bytes": 9353,
+      "sha256": "6ba6c3b12686c4e0c9da1ec6ae20074096889898482e1318cfdf111c487e6941"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig3a_dynamic_semantic_prototype_content_center.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig3a_dynamic_semantic_prototype_content_center.drawio",
+      "bytes": 10710,
+      "sha256": "5db13a75b62bb24577ea159f001b61351a76eaefd3ccc5c7cd19aca64415f800"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig3b_attribution_confidence_routing_meta.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig3b_attribution_confidence_routing_meta.drawio",
+      "bytes": 6494,
+      "sha256": "3ef2f07b12388ea6c56c4d2b6704b15253be6afda82ee3b6df3a41a667b75bf7"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig3d_content_similarity_screening.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig3d_content_similarity_screening.drawio",
+      "bytes": 5899,
+      "sha256": "ab8b4065382704275910db7ab7f46f24594c7b81ab96fad4b8e6d41934627caa"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig4_capanet_overall_architecture_1to1_original_LR_SR.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig4_capanet_overall_architecture_1to1_original_LR_SR.drawio",
+      "bytes": 44359,
+      "sha256": "cfa1002e45b824cb53103fdfb103d5b9496dcf476edb7c4234e49997903d9f63"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig5_dpr_module_true_structure_1to1.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig5_dpr_module_true_structure_1to1.drawio",
+      "bytes": 35177,
+      "sha256": "d8de403bd24357693d088ff92b277fbb30d6a32e1a9c85a13db4b80216e1f29f"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig6_pfsa_module_true_structure_1to1.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig6_pfsa_module_true_structure_1to1.drawio",
+      "bytes": 39144,
+      "sha256": "710cc8f403f118c4ab7ccde4336e51d81094a55e47b9b883aa35e42e5fda65ca"
+    },
+    {
+      "source_path": "assets/figures/drawio/fig7_lmr_module_true_structure_1to1.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/fig7_lmr_module_true_structure_1to1.drawio",
+      "bytes": 34899,
+      "sha256": "97f7deea8ca2393b520372015c51519d6010c782b2371cf481bfd54dd47758d5"
+    },
+    {
+      "source_path": "assets/figures/drawio/lmr_research_scheme.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/lmr_research_scheme.drawio",
+      "bytes": 12209,
+      "sha256": "79e08ddafb06efd8b92141a82db1318b4cdf85a303a53342ad57fab13e846afa"
+    },
+    {
+      "source_path": "assets/figures/drawio/pfsa_research_2_3_scheme.drawio",
+      "archive_path": "snapshot/assets/figures/drawio/pfsa_research_2_3_scheme.drawio",
+      "bytes": 9127,
+      "sha256": "5165c7c0c4290bbe22eee50c2313bdb7527d6002e4085c21de1918e0144dc261"
+    },
+    {
+      "source_path": "assets/figures/png/attribution_confidence_routing_meta.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/attribution_confidence_routing_meta.drawio.png",
+      "bytes": 81032,
+      "sha256": "d2d88ebf34244ab63562236012de7bf3980765018d739c24fcea13a6f3eceb3b"
+    },
+    {
+      "source_path": "assets/figures/png/capanet_dpr_catanet_style.png",
+      "archive_path": "snapshot/assets/figures/png/capanet_dpr_catanet_style.png",
+      "bytes": 159693,
+      "sha256": "3ff97bd85a8ea9c201cb9f2cce009481a23cb0c4fd35c22a8deea9afc7281eaf"
+    },
+    {
+      "source_path": "assets/figures/png/capanet_lmr_catanet_style.png",
+      "archive_path": "snapshot/assets/figures/png/capanet_lmr_catanet_style.png",
+      "bytes": 175562,
+      "sha256": "52b4ee425cc2b545170c563e2aed15527d5f9475d151008e8cd7df9f8f8c1fff"
+    },
+    {
+      "source_path": "assets/figures/png/capanet_overall_catanet_style.png",
+      "archive_path": "snapshot/assets/figures/png/capanet_overall_catanet_style.png",
+      "bytes": 896056,
+      "sha256": "16bd4409470f1abd0364c3f9ac8dcbd9b22930f0cc43b9bbd67c7139efea32eb"
+    },
+    {
+      "source_path": "assets/figures/png/capanet_pfsa_catanet_style.png",
+      "archive_path": "snapshot/assets/figures/png/capanet_pfsa_catanet_style.png",
+      "bytes": 172990,
+      "sha256": "92d805a538d33ebc2d6a2b58db5ae3334d2ad630e7a1c5d8d7988886a9ee5248"
+    },
+    {
+      "source_path": "assets/figures/png/confidence_routing_meta_info.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/confidence_routing_meta_info.drawio.png",
+      "bytes": 109269,
+      "sha256": "4a3b9c1e82810d41fd4e4f0a3ad9adc5f455b0c16417bd5df5e2ee04c6089a30"
+    },
+    {
+      "source_path": "assets/figures/png/content_similarity_screening.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/content_similarity_screening.drawio.png",
+      "bytes": 60897,
+      "sha256": "81c947afcdfa889a22406469ae5552691438eb63e898c6a87e2f91f27ba7bcbb"
+    },
+    {
+      "source_path": "assets/figures/png/dynamic_semantic_prototype_content_center.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/dynamic_semantic_prototype_content_center.drawio.png",
+      "bytes": 84773,
+      "sha256": "c0495e78fdec3c1d8ed2ac925e228d9bc0aa99ed0dfdcd0ead587b22acb041d7"
+    },
+    {
+      "source_path": "assets/figures/png/fig1.png",
+      "archive_path": "snapshot/assets/figures/png/fig1.png",
+      "bytes": 372307,
+      "sha256": "a5bdc23bf05c679141a3f4181f5b168b1b37840bf07ac62dbbcf5d0db03a005c"
+    },
+    {
+      "source_path": "assets/figures/png/fig2.png",
+      "archive_path": "snapshot/assets/figures/png/fig2.png",
+      "bytes": 102119,
+      "sha256": "72ff753d26cf7f931662e64693b60f42209f3c3110e048f26304bedfdd6b8950"
+    },
+    {
+      "source_path": "assets/figures/png/fig3.png",
+      "archive_path": "snapshot/assets/figures/png/fig3.png",
+      "bytes": 129101,
+      "sha256": "abb5e6c009baa40e30dcdcfc6d510a437887fa2311c7c4d876641cd155451958"
+    },
+    {
+      "source_path": "assets/figures/png/fig4.png",
+      "archive_path": "snapshot/assets/figures/png/fig4.png",
+      "bytes": 302583,
+      "sha256": "7a0de81db0c55cf067d42bc98ea066fc1e6ddf467fdcd054c461f2ad0c6313c4"
+    },
+    {
+      "source_path": "assets/figures/png/fig5.png",
+      "archive_path": "snapshot/assets/figures/png/fig5.png",
+      "bytes": 285730,
+      "sha256": "696a75bc64a79aae1e3488afe0b9a199d344df131ac72ab69138ec24f26b1fec"
+    },
+    {
+      "source_path": "assets/figures/png/fig6.png",
+      "archive_path": "snapshot/assets/figures/png/fig6.png",
+      "bytes": 345323,
+      "sha256": "6826c49bb1c0429e42e1308e18293995e5fb414c9a32256f4fcfb3df80ea40b5"
+    },
+    {
+      "source_path": "assets/figures/png/fig7.png",
+      "archive_path": "snapshot/assets/figures/png/fig7.png",
+      "bytes": 312480,
+      "sha256": "399a4e6cd4de3b6e83cb57af813cea8a97922cf9a7a0c7e0a455a4a76188fa9f"
+    },
+    {
+      "source_path": "assets/figures/png/lightweight_sr_status_skeleton.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/lightweight_sr_status_skeleton.drawio.png",
+      "bytes": 292911,
+      "sha256": "d59dc4eba3b3be64a08ba6ced0b3c493af21d1283a9dc4ed4e527e15952ba1bb"
+    },
+    {
+      "source_path": "assets/figures/png/lmr_research_scheme.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/lmr_research_scheme.drawio.png",
+      "bytes": 84821,
+      "sha256": "257df6996b286a023c3e64d81c72c6b65acd4a6d2be9e8c30b57d71429a1e20c"
+    },
+    {
+      "source_path": "assets/figures/png/pfsa_research_2_3_scheme.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/pfsa_research_2_3_scheme.drawio.png",
+      "bytes": 107587,
+      "sha256": "3c789880e2625c64ce623435e20f3fc4d69fc76886ab1b95f5e8ca5451a5f1da"
+    },
+    {
+      "source_path": "assets/figures/png/sr_paradigm_evolution.drawio.png",
+      "archive_path": "snapshot/assets/figures/png/sr_paradigm_evolution.drawio.png",
+      "bytes": 153483,
+      "sha256": "5cf95bb0331cd919bb56056d02c8eeefbc23da5731007a6a08ae0e58432ed7b3"
+    },
+    {
+      "source_path": "assets/figures/svg/fig1_sisr_task.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig1_sisr_task.svg",
+      "bytes": 14457,
+      "sha256": "94a5e94b58a4d81702d32f93a186cab0015eb294ba095a4e39307a0d34f7c603"
+    },
+    {
+      "source_path": "assets/figures/svg/fig2_lightweight_sr_timeline.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig2_lightweight_sr_timeline.svg",
+      "bytes": 6567,
+      "sha256": "f842b61d19aa47a0e20d3c7897b1de41c83454f0b025f807eb3cb3fc1159a28c"
+    },
+    {
+      "source_path": "assets/figures/svg/fig3_capanet_research_framework.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig3_capanet_research_framework.svg",
+      "bytes": 7097,
+      "sha256": "ebcab89c6edc9bf6c85aa0f25e16bd22e335bedf7aa373e9516bc8497f39b952"
+    },
+    {
+      "source_path": "assets/figures/svg/fig4_capanet_overall_architecture.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig4_capanet_overall_architecture.svg",
+      "bytes": 12907,
+      "sha256": "f164cbcdefadfcd98c258ddcd8c95d564de0587eddce1d83626734c4a07f44e8"
+    },
+    {
+      "source_path": "assets/figures/svg/fig5_dpr_module.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig5_dpr_module.svg",
+      "bytes": 13798,
+      "sha256": "24f666c1053c60f9221c8a7bc7746466d37b52762889f9c3b0b3b89aa173c962"
+    },
+    {
+      "source_path": "assets/figures/svg/fig6_pfsa_module.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig6_pfsa_module.svg",
+      "bytes": 15254,
+      "sha256": "8b90595b6beebb2f1be577f3fe1548b6b94a561c79f87166de4e426d8df54457"
+    },
+    {
+      "source_path": "assets/figures/svg/fig7_lmr_module.svg",
+      "archive_path": "snapshot/assets/figures/svg/fig7_lmr_module.svg",
+      "bytes": 14377,
+      "sha256": "5561ef6c4f2f0efc729cd91217a037e33c94fc799c4ef2e23b97221c3a5d43f3"
+    },
+    {
+      "source_path": "assets/figures/效果图清单.md",
+      "archive_path": "snapshot/assets/figures/效果图清单.md",
+      "bytes": 37327,
+      "sha256": "abbac021a01bfe52e37bf4fbe5d4424cb30b7d78a43b94fcdc6e1b820ef55675"
+    },
+    {
+      "source_path": "proposal/开题报告.md",
+      "archive_path": "snapshot/proposal/开题报告.md",
+      "bytes": 79340,
+      "sha256": "7cb4eb87f2be2bb3a86db3dc348b90a4d564d32222d3d3bedad066150053525c"
+    },
+    {
+      "source_path": "proposal/开题答辩PPT.pptx",
+      "archive_path": "snapshot/proposal/开题答辩PPT.pptx",
+      "bytes": 7062970,
+      "sha256": "dcffada89643e01c4a928f839955d617df891c95906f493a8bbd73cd1ec30856"
+    },
+    {
+      "source_path": "references/extracted/catanet_text.txt",
+      "archive_path": "snapshot/references/extracted/catanet_text.txt",
+      "bytes": 51031,
+      "sha256": "0cbbf310fa8ccd4a29e20b91025724f24f13434636d19b04e59df25338088a48"
+    },
+    {
+      "source_path": "references/extracted/pft_text.txt",
+      "archive_path": "snapshot/references/extracted/pft_text.txt",
+      "bytes": 57649,
+      "sha256": "c536f480149bc59e60c7590506800dad29968f997d30e1fad621f07bb8868322"
+    },
+    {
+      "source_path": "references/notes/Baseline_Ablation实验数据.md",
+      "archive_path": "snapshot/references/notes/Baseline_Ablation实验数据.md",
+      "bytes": 4329,
+      "sha256": "e32c339fa66d5b3097c8c438e38e9d19fbff017896c367de65500f32d4dfb302"
+    },
+    {
+      "source_path": "references/notes/Baseline实验数据.md",
+      "archive_path": "snapshot/references/notes/Baseline实验数据.md",
+      "bytes": 3080,
+      "sha256": "82ea36cbf86705fcbbc9db2b5a55b0f4d994dfb84523b4631e68be3abc9a09ee"
+    },
+    {
+      "source_path": "references/notes/DPR模块baseline论文列表.md",
+      "archive_path": "snapshot/references/notes/DPR模块baseline论文列表.md",
+      "bytes": 9497,
+      "sha256": "82254e5c208c553ebcdb31480ac167a3e55b9eb282eeb865399aba5176e22ac4"
+    },
+    {
+      "source_path": "references/notes/catanet介绍.md",
+      "archive_path": "snapshot/references/notes/catanet介绍.md",
+      "bytes": 7299,
+      "sha256": "5338079aa44ee8fa46b02bca9b13f9cd46b5897b6be35e4c0394d0ae6ab87ace"
+    },
+    {
+      "source_path": "references/papers/CATANet.pdf",
+      "archive_path": "snapshot/references/papers/CATANet.pdf",
+      "bytes": 5719334,
+      "sha256": "5ea52b47825544e891805e612394f9aa8051c1c9e35bba5ae1db78a088c28cdc"
+    },
+    {
+      "source_path": "references/papers/LMLT.pdf",
+      "archive_path": "snapshot/references/papers/LMLT.pdf",
+      "bytes": 26560589,
+      "sha256": "f08ef6b163bb6a5cc863ee5b77e980960b0a66a8bd35a6948b11b67ffa500dda"
+    },
+    {
+      "source_path": "references/papers/PFT.pdf",
+      "archive_path": "snapshot/references/papers/PFT.pdf",
+      "bytes": 24873650,
+      "sha256": "6f04b95fd4f8cfaabb79a3ed6f7d03eed7c7faa71e11c12c815c0fe2d67dc76f"
+    },
+    {
+      "source_path": "research/experiments/全流程.md",
+      "archive_path": "snapshot/research/experiments/全流程.md",
+      "bytes": 21530,
+      "sha256": "0945b32f4e182b77f587e81f954da8b304a9e9a0ca863a881dd1e883b123b7fc"
+    },
+    {
+      "source_path": "research/experiments/实验结果.md",
+      "archive_path": "snapshot/research/experiments/实验结果.md",
+      "bytes": 18248,
+      "sha256": "3fe7df6c363153b53be5151cb624d4f23ab6a5e5060aa5f6663ebccc4c0109a4"
+    },
+    {
+      "source_path": "research/experiments/实验设计.md",
+      "archive_path": "snapshot/research/experiments/实验设计.md",
+      "bytes": 22222,
+      "sha256": "3db9b7da962ae2730e20c9b1fdc68d464d963495a8e5023aa5ae5f68b4b32317"
+    },
+    {
+      "source_path": "research/method/DPR模块独立实现方案.md",
+      "archive_path": "snapshot/research/method/DPR模块独立实现方案.md",
+      "bytes": 17202,
+      "sha256": "ee2aae47e23c6f6b8d28fde5d55b80f4eccbedbe3cfb00ca9330db5168f0d244"
+    },
+    {
+      "source_path": "research/method/三大模块详解.md",
+      "archive_path": "snapshot/research/method/三大模块详解.md",
+      "bytes": 27582,
+      "sha256": "09c89c8371582ebb120655018f1b56f1f59894befcb03f977022af8f8d204d12"
+    },
+    {
+      "source_path": "research/method/创新点.md",
+      "archive_path": "snapshot/research/method/创新点.md",
+      "bytes": 11829,
+      "sha256": "901b8498a9a58bd248dfd3cf4b74ec2481ec8988dd8854a5ccb4e4e97733a103"
+    },
+    {
+      "source_path": "research/method/创新点实现方案.md",
+      "archive_path": "snapshot/research/method/创新点实现方案.md",
+      "bytes": 10372,
+      "sha256": "aeedc2763203875578cc62c8a6675dc80ae4acd2ea1b6180bb3060a3597b8eb5"
+    },
+    {
+      "source_path": "thesis/archive/legacy-evidence/onnx_probe_20261126.json",
+      "archive_path": "snapshot/thesis/archive/legacy-evidence/onnx_probe_20261126.json",
+      "bytes": 1406301,
+      "sha256": "cdaa4a2db12af0baf58d5173cf1572e61bd1e598669d8dac0d80f2e7273bf53c"
+    }
+  ]
+}

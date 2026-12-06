@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "archive_id": "proposal-20261204",
+  "note": "Local integrity index; not a signature or external attestation.",
+  "sha256": {
+    "README.md": "9d8d72f9a310a6c98c159057cda1696c2b81258220e7c6d96ed85ea4ec262371",
+    "git-context.json": "7ded7644ab42d163e07b09aa2a3082b082d42060c14b017a30037eac6f30762d",
+    "manifest.json": "01bedabf803518ae5bcebb96f0d24deaa26f36bc2370d89af9c45d3aca7e5fad",
+    "verify_archive.py": "a1cd71893604f972d901ac43a0fa2f51d6addb377386c8468376a14a29f94eee"
+  }
+}

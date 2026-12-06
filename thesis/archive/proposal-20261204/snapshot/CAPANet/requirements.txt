@@ -1,0 +1,9 @@
+einops
+numpy>=1.17
+opencv-python-headless
+pyyaml
+scipy
+tensorboard
+torch>=2.1
+torchvision
+tqdm
