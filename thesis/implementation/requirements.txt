@@ -1,0 +1,2 @@
+# Verified with CPython 3.9.6, macOS arm64 CPU. No BasicSR dependency.
+torch==2.8.0
