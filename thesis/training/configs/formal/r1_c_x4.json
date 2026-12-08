@@ -1,0 +1,37 @@
+{
+  "schema": "r1-experiment-v1",
+  "run_id": "TR04",
+  "protocol_version": "P-3090-formal-v1",
+  "purpose": "formal_candidate",
+  "seed": 3407,
+  "model": {
+    "factory": "thesis.training.model:build_r1",
+    "variant": "R1-C",
+    "scale": 4,
+    "overrides": {},
+    "shared_initialization": "global-layer-v1"
+  },
+  "train": {
+    "total_updates": 500000,
+    "patch_size": 64,
+    "effective_batch": 16,
+    "microbatch": 1,
+    "augment": true,
+    "loss": "l1",
+    "lr": 0.0002,
+    "min_lr": 1e-06,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.0,
+    "validate_every": 25000,
+    "save_every": 25000,
+    "diagnostics_every": 100,
+    "bootstrap_count": 32,
+    "center_updates": true,
+    "deterministic": true,
+    "tf32": false
+  }
+}

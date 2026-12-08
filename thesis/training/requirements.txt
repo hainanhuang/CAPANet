@@ -1,0 +1,5 @@
+# Install the CUDA-appropriate PyTorch build on the training machine.
+# CPU integration checked with torch 2.8.0, numpy 1.26.4, Pillow 11.3.0.
+torch>=2.8,<2.9
+numpy>=1.26,<3
+Pillow>=10,<12
