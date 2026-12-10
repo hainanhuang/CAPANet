@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-10",
+  "status": "source_verified_recommendation_not_runtime_configuration",
+  "user_facts": [
+    "Author confirms experiments can run on real data",
+    "Author authorizes proposal/CATANet configuration reference"
+  ],
+  "sources": [
+    {
+      "id": "proposal",
+      "path": "proposal/开题报告.md",
+      "sha256": "7cb4eb87f2be2bb3a86db3dc348b90a4d564d32222d3d3bedad066150053525c",
+      "locator": "3.2"
+    },
+    {
+      "id": "proposal_experiment",
+      "path": "research/experiments/实验设计.md",
+      "sha256": "3db9b7da962ae2730e20c9b1fdc68d464d963495a8e5023aa5ae5f68b4b32317",
+      "locator": "2.4"
+    },
+    {
+      "id": "legacy_x2",
+      "path": "CAPANet/options/train/train_CAPANet_x2_scratch.yml",
+      "sha256": "13493ff10f9e476d8e875825f827bd987464b484dcfbb1b959ebcb96b75fefb6",
+      "locator": "train/datasets/path"
+    },
+    {
+      "id": "legacy_x3",
+      "path": "CAPANet/options/train/train_CAPANet_x3_finetune.yml",
+      "sha256": "354a47350ed6002de3443b5166a5266cbcee0a6372b91b7125cb55b871c2cf83",
+      "locator": "train/datasets/path"
+    },
+    {
+      "id": "legacy_x4",
+      "path": "CAPANet/options/train/train_CAPANet_x4_finetune.yml",
+      "sha256": "57bfdc45f027e5ff8549aab5876ef651155805331ae8f3749598d5e35fac9c5f",
+      "locator": "train/datasets/path"
+    },
+    {
+      "id": "legacy_loop",
+      "path": "CAPANet/basicsr/train.py",
+      "sha256": "8d5c8dab07718dfce7122d6094289dcebe75c6b9e0f1fec3c8e7abf0e6beec61",
+      "locator": "outer current_iter and optimizer_step"
+    },
+    {
+      "id": "legacy_accum",
+      "path": "CAPANet/basicsr/models/capanet_model.py",
+      "sha256": "fb9730e520fd7f0a6b89bc32977a2d8d32d0a739f1a9b55697323ddea44840a5",
+      "locator": "optimize_parameters"
+    },
+    {
+      "id": "legacy_schedule",
+      "path": "CAPANet/basicsr/models/base_model.py",
+      "sha256": "b420ec2435582331a05b03bdb8c94f88e65b6212685f9f3edcf586af33c7436f",
+      "locator": "setup_schedulers"
+    },
+    {
+      "id": "current_engine",
+      "path": "thesis/training/engine.py",
+      "sha256": "dc3dd3d0cf402caa549d353b511be515112820a7720a423603dc776b1b7b5a9a",
+      "locator": "lr_at / save / validate_checkpoint"
+    },
+    {
+      "id": "current_config",
+      "path": "thesis/training/config.py",
+      "sha256": "6df66a00337ebd45bf5c747dd9a807fd6043054f6c45147d86202fa916132aa1",
+      "locator": "DEFAULTS / resolve_config"
+    },
+    {
+      "id": "CAT-main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf",
+      "sha256": "d92077eda2527100cf3cd0d52978b93282a75a4171ebd3f26b26eec309d601a4",
+      "pdf_page": 5,
+      "extraction": "pdfplumber x_tolerance=1; supplement page visually checked",
+      "page_text": "(a) (b) (c) (d) (e)\nFigure 4. Visualization of token grouping results of TAB. (a) is the input image. The white part of each binarized image from (b) - (e)\nrepresents a single token group G .\nj\ntwo consecutive subgroups, as shown in Fig.3(c). Further- 4. Experiments\nmore, as shown in Tab. 1, attending to adjacent subgroups\n4.1. Experimental Settings\neffectively enhances performance without adding computa-\ntional overhead. The procedure can be formulated as:\nWe train the model using DIV2K [41], a high-quality\nK′ = [K , K ] , V′ = [V , V ] , dataset widely used for SR tasks. It includes 800 train-\nj j j+1 j j j+1\nO = MSA (cid:0) Q , K′ , V′ (cid:1) , (1) ing images together with 100 validation images. Addition-\nj j j j ally, we evaluate our model on five commonly used pub-\nX o1 = PushBack ({O j }) , lic super-resolution datasets, including Set5 [2], Set14 [55],\nB100 [35], Urban100 [16], and Manga109 [36].\nwhere MSA(·) denotes Multi-Head Self-Attention opera-\nWe use the metrics PSNR and SSIM [49] to evaluate our\ntion [42] and PushBack operation put each token back to\nmodel performance. Following previous work [24, 64],\nits original position on the feature map to form X .\no1\nboth metrics are first transformed into the YCbCr color\n3.2.3. Inter-Group Cross-Attention (IRCA) space and then computed on the Y channel. Details of\nAs shown in Algorithm 1, during the training phase, the the training procedure and network hyperparameters can be\ntoken centers C aggregate content-similar tokens, summa- found in the supplementary material.\nrizing global prior information. To leverage this global\nprior, we perform cross-attention between each subgroup 4.2. Comparisons with the state-of-the-arts\nS\nj\n∈ Rgs×d and C ∈ RM×d, as follows:\nWe compare the proposed CATANet with commonly used\nO′ j = MSA (cid:0) S j Wq, CWk, CWv(cid:1) , lightweight SR models for scaling factors ×2, ×3, and ×4,\nX = PushBack (cid:0)(cid:8) O′ (cid:9)(cid:1) , including CNN-based models (CRAN [1], LatticeNet [33],\no2 j\nIMDN [18], RFDN [27], AWSRAN-M [44], and OSFFNet\nwhere Wq,Wk and Wv ∈ Rd×d are weight matrices. We [48]) and transformer-based models (ESRT [32], ELAN-\nset M ≪ N to maintain a low computational cost. Finally, light [59], A-CubeNet [14], SwinIR [24], and SPIN [56]).\nX is obtained by fusing X and X from Eq. (1) through Tab. 2 shows the quantitative comparison results of our\no o2 o1\na convolution: model and other models in terms of PSNR and SSIM. As\nshown, our CATANet outperforms the compared methods\nX = F (X + X ) .\no Conv o1 o2 on all benchmark datasets with three factors. Meanwhile,\n3.3. Local-Region Self-Attention (LRSA) we have 15K fewer parameters compared to SPIN. It is\nnotable that, thanks to the more refined long-range infor-\nAs shown in Fig. 2(c), the LASA follows HPINet [28],\nmation interaction, our CATANet† outperforms SPIN by\nusing overlapping patches to enhance feature interaction\na maximum PSNR of 0.60dB, which is a significant im-\nLRSA module is responsible for learning finer local details.\nprovement in image SR. Even without self-ensemble, our\nGiven input X ∈ RN×d, this process can be expressed as:\no CATANet still surpass SPIN with a PSNR improvement of\nX = MSA(X W , X W , X W ), 0.33 dB. Additionally, we conduct a more comprehensive\nout o Q o K o V\nand fair comparison with more state-of-the-art methods in\nwhere X ∈ RN×d. W , W and W are weight ma-\nout Q K V Sec. 4.5.\ntrices that are shared across patches.\nVisual Comparison. We provide some visual examples us-\nConvFNN. Similar to the Transformer layer, after TAB ing different methods in Fig. 6. Compared to other meth-\nand LRSA, ConvFNN [64] is employed to perform feature ods, our CATANet can accurately restore clean edges with\ninteractions along the channel dimension, as illustrated in fewer artifacts because it captures similar textures from long\nFig. 2. Additionally, layer normalization is added before ranges to supplement more long-range information, which\nthe TAB, LRSA, and ConvFFN, and residual shortcuts after indicates the superiority of our method. More visual exam-\nboth modules are added as well. ples can be found in the supplementary material.\n17906"
+    },
+    {
+      "id": "CAT-supp",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Liu_CATANet_Efficient_Content-Aware_CVPR_2025_supplemental.pdf",
+      "sha256": "e11f580443e8749b203c06b0f5c721ca9187649988aea091723b1e9e0432d287",
+      "pdf_page": 1,
+      "extraction": "pdfplumber x_tolerance=1; supplement page visually checked",
+      "page_text": "CATANet: Efficient Content-Aware Token Aggregation for Lightweight Image\nSuper-Resolution\nSupplementary Material\nTable A. Ablation Study on the subgroup size g s . PSNR and SSIM Training Details. We train the model with a batch size\nare calculated with a scale factor of 4. All models are trained 250K of 64, where each input image is randomly cropped to a\non DIV2K [6] from scratch.\nsize of 64 × 64. During the training phase, we applied\ncommon data augmentation techniques, including random\nSet5 Urban100\ngs\nPSNR SSIM PSNR SSIM rotation and horizontal flipping. Following previous work\n64 32.43 0.8984 26.67 0.8027 [3, 10], we employ the Adam optimizer [4] with β = 0.9\n1\n128 32.46 0.8985 26.68 0.8025 and β = 0.99 to minimize the L1 loss. For the case of ×2\n256 32.51 0.8989 26.68 0.8030 2\nzooming factor, we train the model from scratch for 800k\nCATA (Ours) 32.54 0.8990 26.70 0.8033\niterations. The initial learning rate is set to 2 × 10−4, and is\nhalved at milestones [300K, 500K, 650K, 700K, 750K]. For\nthe ×3 and ×4 models, we fine-tuned the well-trained ×2\nmodel for a total of 250K iterations. The initial learning\nrate is also set to 2 × 10−4, and is halved at milestones\n[125K, 200K, 225K, 237.5K].We use PyTorch [5] to imple-\nment our models with 4 Tesla V100 GPUs.\nB. More Ablation Studies\nEffects of subgroup size g . In window attention, a larger\ns\nwindow size can provide a larger receptive field, which in\nturn leads to improved performance. We conduct exper-\niments to explore the influence of varying the subgroup\nFigure A. Performance and model inference speed comparison on size g s from 64 to 256 on TAB, as shown in Tab. A. The\nSet5 dataset for upscaling factor ×4. The test output image size is model performance gradually improves as g increases to\ns\n3 × 1024 × 1024. 256. However, compared to our progressive g setting strat-\ns\negy, a fixed g of 256 shows inferior performance. This\ns\nThe supplementary material is organized as follows. In\nis because our progressive strategy flexibly assigns differ-\nSec. A, we provide the implementation details of CATANet.\nent g to different TAB modules, resulting more effective\ns\nIn Sec. B, we conduct more ablation studies on the Token\ninformation capture over different scales. In addition, our\nAggregation Block (TAB) of CATANet and Sec. C pro-\nprogressive g strategy results in a faster inference speed\ns\nvide further analysis to investigate the advantages of our\ncompared to setting g of all TABs to 256, as illustrated in\ns\nmethod. Finally, in Sec. D, we present more illustrations of\nFig. A.\nthe CATA module and visual examples.\nA. Implementation Details\nEffects of Global Token Centers. In Tab. B, we perform\nNetwork hyperparameters. We set the number of an ablation study regarding whether to learn token centers\nResidual Groups K=8, each containing one TAB and one from each image, and our method achieves better perfor-\nLRSA. For LRSA, the overlapping patch size is set to [16, mance. This is because learning the token center for each\n20, 24, 28, 16, 20, 24, 28]. For TAB, inspired by the pro- image separately may lead to drastic changes in the token\ngressive size setting of overlapping patches in LRSA, the center during training, and such drastic changes increase the\nnumber of token centers M and subgroup sizes g are set to learning difficulty of the model. We use EMA to ensure that\ns\n[16,32,64,128,16,32,64,128],[256,128,64,32,256,128,64,32], the token center will not change drastically to ensure the\nrespectively. The channel dimension, number of attention stability and consistency of model learning. This method is\nheads, and MLP hidden layer dimension of CATANet are also similar to updating the mean and variance using EMA\nset to 40, 4, and 96, respectively. The number of iterations in BatchNorm. This also makes our model does’t need to\nfor updating the token centers in each TAB module is set to re-learn the token center in inference, improving inference\n5. speed."
+    }
+  ],
+  "recommended": {
+    "protocol_version": "P-3090-source-v1-proposed",
+    "initialization": "scratch_per_model_and_scale",
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "successful_updates": 250000,
+    "effective_batch": 64,
+    "lr_patch": 64,
+    "loss": "rgb_mean_l1",
+    "optimizer": "Adam",
+    "lr": 0.0002,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "scheduler": "multistep",
+    "milestones": [
+      125000,
+      200000,
+      225000,
+      237500
+    ],
+    "gamma": 0.5,
+    "validate_every": 2500,
+    "save_every": 25000,
+    "precision": "fp32_tf32_off",
+    "seeds": [
+      3407,
+      3408,
+      3409
+    ],
+    "checkpoint_retention": "Keep each validation recoverable; long-term retain 25K multiples/final; explicit retention implementation pending"
+  },
+  "boundaries": [
+    "CAT Table A confirms x4 scratch250K, not an explicit standalone ablation LR schedule",
+    "The proposed milestones are adapted from CAT x3/x4 finetuning",
+    "x2/x3 scratch250K is this study adaptation, not CAT main training recipe",
+    "No prior run/config/checkpoint was mutated; current implementation remains cosine500K batch16"
+  ],
+  "arithmetic": {
+    "previous_patches_per_run": 8000000,
+    "proposed_patches_per_run": 16000000,
+    "proposed_updates_26": 6500000,
+    "proposed_patches_26": 416000000,
+    "legacy_single_gpu_x4_optimizer_step_calls": 62500,
+    "legacy_count_boundary": "Theoretical full-loop optimizer.step call count, not verified historical successful updates"
+  },
+  "implementation_update": {
+    "protocol_version": "P-3090-source-v1",
+    "status": "implemented_and_local_checks_passed",
+    "entry": "thesis/training/EXPERIMENTS.md",
+    "historical_source_hashes": "Source-time snapshots; current_config/current_engine hashes predate implementation and are not current-file verification claims"
+  }
+}

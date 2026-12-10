@@ -12,7 +12,7 @@ from .data import discover_pairs, load_manifest, write_manifest
 
 
 def parser():
-    p = argparse.ArgumentParser(description="R1 training, evaluation and evidence aggregation")
+    p = argparse.ArgumentParser(description="SR experiment configuration, training, evaluation and evidence")
     p.add_argument("--threads", type=int, default=None, help="CPU torch threads (optional)")
     sub = p.add_subparsers(dest="command", required=True)
     scan = sub.add_parser("scan", help="create/append a strict paired-image CSV")
@@ -33,7 +33,7 @@ def parser():
     train.add_argument("--output", required=True)
     train.add_argument("--device", default="cuda")
     train.add_argument("--resume")
-    train.add_argument("--stop-after", type=int, help="pause at this absolute update, keep original cosine horizon")
+    train.add_argument("--stop-after", type=int, help="pause at this absolute successful update, keep original schedule")
     train.add_argument("--allow-formal", action="store_true", help="explicitly run a reviewed formal candidate")
     for name in ("evaluate", "benchmark", "diagnose"):
         c = sub.add_parser(name)
@@ -55,6 +55,28 @@ def parser():
     summary = sub.add_parser("summarize")
     summary.add_argument("--runs", nargs="+", required=True)
     summary.add_argument("--output", required=True)
+    prepare = sub.add_parser("prepare", help="release resolved configs; list result-dependent runs as blocked")
+    prepare.add_argument("--output", required=True)
+    prepare.add_argument("--selection")
+    prepare.add_argument("--calibration")
+    prepare.add_argument("--microbatch", type=int, default=1)
+    prepare.add_argument("--factory", default="thesis.training.model:build_r1")
+    prepare.add_argument("--include-mechanisms", action="store_true")
+    select = sub.add_parser("select-r1", help="record R1-B/C choice from matched final validation and timing")
+    select.add_argument("--evaluations", nargs=2, required=True)
+    select.add_argument("--benchmarks", nargs=2, required=True)
+    select.add_argument("--output", required=True)
+    calibrate = sub.add_parser("calibrate-ffn", help="measure initialized R2/Fuse/FFN on one fixed validation panel")
+    calibrate.add_argument("--selection", required=True)
+    calibrate.add_argument("--config", required=True)
+    calibrate.add_argument("--manifest", required=True)
+    calibrate.add_argument("--data-root")
+    calibrate.add_argument("--device", default="cuda")
+    calibrate.add_argument("--output", required=True)
+    calibrate.add_argument("--patch-size", type=int, default=128)
+    calibrate.add_argument("--warmup", type=int, default=20)
+    calibrate.add_argument("--iterations", type=int, default=100)
+    calibrate.add_argument("--repeats", type=int, default=3)
     return p
 
 
@@ -64,7 +86,20 @@ def main(argv=None):
         if args.threads < 1:
             raise ValueError("threads must be positive")
         torch.set_num_threads(args.threads)
-    if args.command == "scan":
+    if args.command == "prepare":
+        from .experiments import prepare
+        result = prepare(args.output, selection=args.selection, calibration=args.calibration,
+                         microbatch=args.microbatch, factory=args.factory,
+                         include_mechanisms=args.include_mechanisms)
+    elif args.command == "select-r1":
+        from .decisions import select_r1
+        result = select_r1(args.evaluations, args.benchmarks, args.output)
+    elif args.command == "calibrate-ffn":
+        from .decisions import calibrate_ffn
+        result = calibrate_ffn(args.selection, args.config, args.manifest, args.data_root,
+                               args.device, args.output, patch_size=args.patch_size,
+                               warmup=args.warmup, iterations=args.iterations, repeats=args.repeats)
+    elif args.command == "scan":
         rows = discover_pairs(args.hr_dir, args.lr_dir, args.dataset, args.split, args.scale,
                               lr_suffix=args.lr_suffix, root=args.data_root)
         output = Path(args.output)

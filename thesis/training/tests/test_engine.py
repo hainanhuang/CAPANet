@@ -228,8 +228,8 @@ class EngineTests(unittest.TestCase):
         self.assertNotEqual(process.returncode, 0)
         self.assertIn("overlaps checkpoint training", process.stderr)
 
-    def test_declared_four_configs_and_cosine_endpoints(self):
-        for path in Path("thesis/training/configs").rglob("*.json"):
+    def test_declared_pilot_configs_keep_cosine_endpoints(self):
+        for path in Path("thesis/training/configs/pilot").glob("*.json"):
             config = resolve_config(path)
             self.assertEqual(lr_at(config, 0), config["train"]["lr"])
             self.assertEqual(lr_at(config, config["train"]["total_updates"]), config["train"]["min_lr"])

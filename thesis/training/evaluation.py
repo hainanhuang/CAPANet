@@ -390,7 +390,7 @@ def diagnose_candidates(model, records, output_dir, identity, device, patch_size
     if any(type(v) is not int or v < 1 for v in (patch_size, queries)):
         raise ValueError("diagnostic patch size and query count must be positive integers")
     output_dir = _output(output_dir, "candidate_samples.jsonl")
-    rows = []
+    rows, branches = [], []
     with FrozenModel(model), torch.no_grad():
         for record in records:
             lr, _ = load_pair(record)
@@ -400,6 +400,32 @@ def diagnose_candidates(model, records, output_dir, identity, device, patch_size
             y, x = (height-patch_size)//2, (width-patch_size)//2
             image = lr[:, y:y+patch_size, x:x+patch_size].unsqueeze(0).to(device)
             _, trace = model(image, diagnostics=True)
+            def amplitude(value):
+                if isinstance(value, torch.Tensor):
+                    x = value.detach().double()
+                    return dict(rms=float(x.square().mean().sqrt()), abs_max=float(x.abs().max()))
+                return None
+            for stage in range(len(trace["layer_candidates"])):
+                record_branch = dict(identity, dataset_id=record["dataset_id"], image_id=record["image_id"],
+                    stage=stage, crop_top=y, crop_left=x, patch_size=patch_size, intervention=False,
+                    diagnostic_scope="frozen validation; no gradients or center collection")
+                for key in ("contexts", "entry_relations", "entry_features", "unfused_exits", "fused_exits"):
+                    if key in trace:
+                        record_branch[key] = amplitude(trace[key][stage])
+                if "layer_gates" in trace:
+                    record_branch["gate_values"] = [float(g) if g is not None else None for g in trace["layer_gates"][stage]]
+                    context = trace["contexts"][stage].flatten(2).transpose(1, 2)
+                    gates = trace["layer_gates"][stage]
+                    relations = trace["layer_relations"][stage]
+                    record_branch["layer_G"] = [amplitude(g) for g in relations]
+                    record_branch["layer_U"] = [amplitude(g - gate*context)
+                                                for g, gate in zip(relations, gates)]
+                if "fusion_coefficients" in trace:
+                    record_branch["fusion_coefficient"] = float(trace["fusion_coefficients"][stage])
+                if "context_call_counts" in trace:
+                    record_branch["context_calls"] = trace["context_call_counts"][stage]
+                if any(key in trace for key in ("contexts", "layer_gates", "fusion_coefficients")):
+                    branches.append(record_branch)
             n = patch_size**2
             selected = np.unique(np.linspace(0, n-1, min(queries, n), dtype=int)).tolist()
             for stage, candidates in enumerate(trace["layer_candidates"]):
@@ -417,4 +443,7 @@ def diagnose_candidates(model, records, output_dir, identity, device, patch_size
     with (output_dir / "candidate_samples.jsonl").open("w") as stream:
         for row in rows:
             stream.write(json.dumps(_safe(row), ensure_ascii=False, allow_nan=False) + "\n")
-    return {"status": "complete", "sample_rows": len(rows), "intervention": False}
+    with (output_dir / "branch_diagnostics.jsonl").open("w") as stream:
+        for row in branches:
+            stream.write(json.dumps(_safe(row), ensure_ascii=False, allow_nan=False) + "\n")
+    return {"status": "complete", "sample_rows": len(rows), "branch_rows": len(branches), "intervention": False}

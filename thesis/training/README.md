@@ -1,6 +1,8 @@
-# R1统一训练、评测与结果汇总
+# 统一训练、评测与结果汇总
 
-本目录实现R0、R1-A/B/C共用的成对图像加载、训练/梯度累积、中心事务、完整恢复、逐图评测、完整前向计时、候选诊断及结果汇总。它调用现有`R1ProgressiveReference`接口，不改模型定义或旧开题BasicSR流水线。本轮授权范围是用户确认GPU模型能力后的其余实验程序，不新增模型移植论证。
+本目录实现R0、R1-A/B/C、R2、FFN、Fuse及机制消融共用的成对图像加载、训练/梯度累积、中心事务、完整恢复、逐图评测、完整前向计时、候选诊断及结果汇总。它调用现有`R1ProgressiveReference`接口，不改模型定义或旧开题BasicSR流水线。本轮授权范围是用户确认GPU模型能力后的其余实验程序，不新增模型移植论证。
+
+2026-12-10正式配置已发布：250K成功更新、有效batch64、MultiStep。按 [逐批实验入口](EXPERIMENTS.md)使用`prepare → train → select-r1 → calibrate-ffn → prepare`生成26个run的配置；需要首轮结果的配置保持依赖待解析，不预选B/C或FFN宽度。以下pilot示例保留为工程调试入口。
 
 ## 环境与模型接入
 
@@ -19,9 +21,9 @@
 | R1-B | 3个4层 | ρ=0.75 | [pilot/r1_b](configs/pilot/r1_b_x4.json) | [formal/r1_b](configs/formal/r1_b_x4.json) |
 | R1-C | 3个4层 | ρ=0.5 | [pilot/r1_c](configs/pilot/r1_c_x4.json) | [formal/r1_c](configs/formal/r1_c_x4.json) |
 
-试跑2000成功更新，正式候选500K；都为×4、LR64、有效batch16、初始microbatch1、L1/Adam、cosine候选参数。microbatch由显存/速度测试调整，正式相关比较需共用；试跑不接续作正式比较，候选正式文件需显式`--allow-formal`方能运行。该开关仅防止误启动，不能代替作者对正式协议的审阅。LR/batch试跑起点已认可，500K/LR等仍是配置候选，不是已执行的预算。
+pilot仍为2000成功更新、×4、LR64、有效batch16、cosine，保留原调试语义。formal已更新为`P-3090-source-v1`：250000成功更新、LR64、有效batch64，MultiStep在125000/200000/225000/237500完成后对下一步减半；初始lr=2e-4、Adam(.9,.99)、L1。microbatch默认1，可用`prepare --microbatch`统一生成已验证适用的值。正式启动保留`--allow-formal`防误操作开关，配置授权已经落实。
 
-配置所有字段都有显式默认和验证，实际展开配置保存为`resolved_config.json`。`--stop-after`是绝对成功更新数，用于中途暂停，保持原cosine总步数；不能用改写total_updates的方法伪装原轨迹续训。
+配置所有字段都有显式默认和验证，实际展开配置保存为`resolved_config.json`。`--stop-after`是绝对成功更新数，只暂停不改变既定调度。`prepare`可接收GPU factory，后续批次核对同factory、协议和依赖来源。原版本checkpoint应在原源码/配置下恢复，新版本不会静默接受旧配置或更换调度。
 
 ## 建立数据清单
 
@@ -52,7 +54,7 @@ python -m thesis.training train --config thesis/training/configs/pilot/r1_b_x4.j
 python -m thesis.training train --config thesis/training/configs/pilot/r1_b_x4.json --manifest pairs_x4.csv --data-root /data --device cuda --output runs/pilot/TR03/attempt01 --resume runs/pilot/TR03/attempt01/checkpoints/step_00001000.pt
 ```
 
-完整检查点在无pending的提交边界原子保存，包含权重、中心来源/状态、Adam一二阶状态、cosine进度、Python/NumPy/torch/各CUDA随机状态、专用数据采样随机状态及样本/步数。新进程恢复时校验配置、数据指纹、模型/流水线源码、设备类型及PyTorch/平台/线程/精度运行签名；不允许改变协议或用新的调度周期拼接旧训练。每个session另存环境与数据清单，根目录文件指向最新会话，旧来源记录保留。
+完整检查点在无pending的提交边界原子保存，包含权重、中心来源/状态、Adam一二阶状态、cosine/MultiStep类型及完整调度元信息、Python/NumPy/torch/各CUDA随机状态、专用数据采样随机状态及样本/步数。新进程恢复时校验配置、数据指纹、模型/流水线源码、设备类型及PyTorch/平台/线程/精度运行签名；不允许改变协议或用新的调度周期拼接旧训练。每个session另存环境与数据清单，根目录文件指向最新会话，旧来源记录保留。
 
 同目录恢复只允许日志不超出所选检查点且无失败尾记录。意外中断留下更晚日志、或发生失败时，使用新attempt目录恢复最后完整检查点，保留原attempt证据。汇总时明确选择有效attempt，不把多次重跑当作多个独立种子。模型在失败后禁止继续原地step或保存当前状态；优化器后失败只保证中心/调度不提交，已改动参数必须从上个完整checkpoint恢复，不宣称内存原子回滚。
 
@@ -77,6 +79,8 @@ python -m thesis.training summarize --runs runs/pilot/TR01/attempt01 runs/pilot/
 汇总从`per_image.csv`重算质量，不信任手工汇总值；生成逐run表、跨种子均值/标准差、同种子成对差、训练曲线CSV和计时表及Markdown索引。不同协议、数据面板、倍率、评测版本及训练步数分别分组；不完整结果不混入完整均值；同模型/种子/比较步出现不同重跑checkpoint须显式选择，不把它们当独立种子。训练过程曲线与最终表同时保留，统计程序不替用户自动判断创新成立。
 
 首版输出曲线数据CSV，不自动生成正式论文图；需基于真实实验结果再按图表规范绘制。测试fixture只检查工程链路，不放入论文结果或把pilot表冒称正式效果。
+
+正式配置的checkpoint保留策略见 [逐批入口](EXPERIMENTS.md#固定配方)，每2500步验证记录永久保留，只有本session已完成验证且非25K锚点的旧checkpoint可由已声明策略清理。R2/Fuse诊断另输出`branch_diagnostics.jsonl`，不混入延迟计时。
 
 ## 本地验证
 

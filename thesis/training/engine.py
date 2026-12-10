@@ -19,6 +19,7 @@ from .common import (append_jsonl, environment, now, object_hash, sha256, state_
 from .config import comparison_hash, resolve_config
 from .data import load_manifest, sample_batch, center_references
 from .model import create_model, derived_seed, source_manifest
+from .scheduler import lr_at, scheduler_state
 
 CHECKPOINT_FORMAT = "r1-training-checkpoint-v1"
 
@@ -125,12 +126,6 @@ def configure_runtime(config, device):
     return device
 
 
-def lr_at(config, successful_updates):
-    t = config["train"]
-    fraction = successful_updates / t["total_updates"]
-    return t["min_lr"] + 0.5 * (t["lr"]-t["min_lr"]) * (1+math.cos(math.pi*fraction))
-
-
 def load_checkpoint(path):
     value = torch.load(path, map_location="cpu", weights_only=True)
     required = {"format", "config", "config_sha256", "manifest_sha256", "source_sha256",
@@ -148,8 +143,7 @@ def load_checkpoint(path):
         raise ValueError("invalid checkpoint update count")
     if value["attempted_steps"] != step or value["samples_presented"] != step*config["train"]["effective_batch"]:
         raise ValueError("checkpoint attempt/sample counters disagree")
-    if value["scheduler"] != dict(type="cosine-successful-update-v1", completed=step,
-                                  next_lr=lr_at(config, step)):
+    if value["scheduler"] != scheduler_state(config, step):
         raise ValueError("checkpoint scheduler state disagrees with update count")
     expected_commits = step if config["train"]["center_updates"] else 0
     metadata = value["model_metadata"]
@@ -234,6 +228,8 @@ class Trainer:
     def __init__(self, config, manifest, output_dir, device="cpu", data_root=None,
                  resume=None, allow_formal=False):
         self.config = resolve_config(config)
+        from .experiments import validate_formal_config
+        validate_formal_config(self.config)
         if self.config["purpose"] != "pilot" and not allow_formal:
             raise ValueError("formal candidate requires explicit --allow-formal after protocol review")
         self.device = configure_runtime(self.config, device)
@@ -248,10 +244,22 @@ class Trainer:
         self.output = Path(output_dir)
         self.output.mkdir(parents=True, exist_ok=True)
         self.session = uuid.uuid4().hex[:12]
+        # Retention only owns files newly created by this Trainer session.
+        # Never infer ownership by globbing an existing experiment directory.
+        self._session_checkpoints = {}
         self.model = create_model(self.config, self.device).train()
         self.sources = source_manifest(self.model)
         self.config_hash = object_hash(self.config)
         self.comparison_hash = comparison_hash(self.config, self.manifest.sha256)
+        selection = self.config["experiment"].get("dependencies", {}).get("selection")
+        if (self.config["protocol_version"] == "P-3090-source-v1" and self.config["purpose"] == "formal"
+                and selection):
+            from .decisions import load_selection
+            selected = load_selection(selection["path"])
+            if self.sources != selected["source_sha256"]:
+                raise ValueError("formal model/pipeline source differs from selected R1 experiment")
+            if scale == 4 and selected["comparison_protocol_sha256"] != self.comparison_hash:
+                raise ValueError("formal x4 data/protocol differs from selected R1 experiment")
         self.generator = torch.Generator(device="cpu").manual_seed(derived_seed(self.config["seed"], "data"))
         t = self.config["train"]
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=t["lr"], betas=tuple(t["betas"]),
@@ -350,8 +358,7 @@ class Trainer:
                      model_metadata={name: cpu_tree(getattr(self.model, name, None)) for name in
                                      ("center_provenance", "initialization_rng", "bootstrap_rng", "last_update_report")},
                      optimizer=cpu_tree(self.optimizer.state_dict()),
-                     scheduler=dict(type="cosine-successful-update-v1", completed=self.successful_updates,
-                                    next_lr=lr_at(self.config, self.successful_updates)),
+                     scheduler=scheduler_state(self.config, self.successful_updates),
                      sampler_rng=self.generator.get_state(), rng=cpu_tree(rng_state()),
                      successful_updates=self.successful_updates, attempted_steps=self.attempted_steps,
                      samples_presented=self.samples_presented, device_type=self.device.type,
@@ -362,15 +369,71 @@ class Trainer:
         value["execution_signature"] = execution_signature(self.device)
         path = self.output / "checkpoints" / f"step_{self.successful_updates:08d}.pt"
         path.parent.mkdir(exist_ok=True)
+        newly_created = not path.exists()
         with tempfile.NamedTemporaryFile(dir=path.parent, prefix=".checkpoint-", delete=False) as stream:
             temp = Path(stream.name)
             torch.save(value, stream)
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temp, path)
-        write_json(self.output / "latest_checkpoint.json", dict(path=str(path.resolve()), sha256=sha256(path),
+        digest = sha256(path)
+        if newly_created:
+            self._session_checkpoints[path] = dict(step=self.successful_updates, sha256=digest,
+                                                   validated=False)
+        elif path in self._session_checkpoints:
+            # Rewriting a checkpoint changes its identity and invalidates any
+            # prior successful-validation marker for retention purposes.
+            self._session_checkpoints[path].update(sha256=digest, validated=False)
+        write_json(self.output / "latest_checkpoint.json", dict(path=str(path.resolve()), sha256=digest,
                                                                successful_update=self.successful_updates))
         return path
+
+    def _retain_checkpoints(self, checkpoint):
+        """Prune only owned, successfully validated, superseded nonanchors.
+
+        A validation CSV retains the checkpoint SHA even after its weights are
+        retired. Durable save_every anchors, step zero and the latest complete
+        recovery point remain on disk. Files from earlier sessions or direct
+        nonvalidation saves are never candidates for this cleanup.
+        """
+        checkpoint = Path(checkpoint)
+        t = self.config["train"]
+        if t.get("checkpoint_retention", "all") != "anchors_and_latest":
+            return
+        latest = json.loads((self.output / "latest_checkpoint.json").read_text())
+        if (Path(latest["path"]).resolve() != checkpoint.resolve()
+                or latest["successful_update"] != self.successful_updates
+                or sha256(checkpoint) != latest["sha256"]):
+            raise ValueError("retention latest checkpoint index differs from validated state")
+        if checkpoint in self._session_checkpoints:
+            self._session_checkpoints[checkpoint]["validated"] = True
+        for path, record in list(self._session_checkpoints.items()):
+            step = record["step"]
+            if (path == checkpoint or not record["validated"] or step == 0
+                    or step % t["save_every"] == 0 or step == t["total_updates"]):
+                continue
+            if step >= self.successful_updates:
+                continue
+            # Refuse to remove files modified outside this session, even when
+            # their names match an owned checkpoint.
+            if not path.is_file() or path.is_symlink() or sha256(path) != record["sha256"]:
+                continue
+            evaluation = self.output / "evaluations" / "val" / f"step_{step:08d}" / "evaluation.json"
+            report = json.loads(evaluation.read_text()) if evaluation.is_file() else {}
+            if (report.get("status") != "complete" or report.get("failed_count") != 0
+                    or not report.get("state_isolation_verified")
+                    or report.get("identity", {}).get("checkpoint_sha256") != record["sha256"]):
+                continue
+            entry = dict(session=self.session, policy="anchors_and_latest", successful_update=step,
+                         checkpoint=str(path.resolve()), checkpoint_sha256=record["sha256"],
+                         evaluation=str(evaluation.resolve()), replacement=str(checkpoint.resolve()),
+                         replacement_sha256=latest["sha256"], timestamp=now())
+            # Write intent before removal so an interruption cannot silently
+            # erase checkpoint identity without leaving an audit record.
+            append_jsonl(self.output / "checkpoint_retention.jsonl", dict(entry, status="retire_intent"))
+            path.unlink()
+            append_jsonl(self.output / "checkpoint_retention.jsonl", dict(entry, status="retired"))
+            del self._session_checkpoints[path]
 
     def identity(self, checkpoint):
         return dict(run_id=self.config["run_id"], attempt_id=self.attempt_id,
@@ -459,6 +522,18 @@ class Trainer:
             if any(g is None for g in grads) or not finite_tensors(grads):
                 raise FloatingPointError("missing or nonfinite parameter gradients")
             gradient_norm = norm(grads) if diagnostics else None
+            branch_norms = gate_values = fusion_values = None
+            if diagnostics:
+                named = list(self.model.named_parameters())
+                groups = {
+                    "coarse": [p.grad for name, p in named if name.startswith("coarse.")],
+                    "gate_logit": [p.grad for name, p in named if name.endswith("gate_logit")],
+                    "fusion_logits": [p.grad for name, p in named if name.startswith("fusion_logits.")],
+                    "ffn": [p.grad for name, p in named if any(part in ("ffn1", "ffn2") for part in name.split("."))],
+                }
+                branch_norms = {name: norm(values) if values else None for name, values in groups.items()}
+                gate_values = {name: float(p.detach().sigmoid()) for name, p in named if name.endswith("gate_logit")}
+                fusion_values = {name: float(p.detach().sigmoid()) for name, p in named if name.startswith("fusion_logits.")}
             self.optimizer.step()
             row["optimizer_step_applied"] = True
             if not finite_tensors(self.model.parameters()) or not finite_tensors(
@@ -477,6 +552,9 @@ class Trainer:
             row.update(status="completed", successful_update=self.successful_updates,
                        samples_presented=self.samples_presented, loss=total_loss, finite_output=True,
                        finite_grad=True, finite_parameters=True, grad_norm_l2=gradient_norm,
+                       branch_gradient_norms_l2=branch_norms,
+                       gate_sigmoids=gate_values, fusion_sigmoids=fusion_values,
+                       branch_diagnostics_timing="before_optimizer_update" if diagnostics else None,
                        update_norm_l2=update_norm, duration_wall_s=duration,
                        peak_allocated_bytes=torch.cuda.max_memory_allocated(self.device) if self.device.type == "cuda" else None,
                        peak_reserved_bytes=torch.cuda.max_memory_reserved(self.device) if self.device.type == "cuda" else None,
@@ -519,6 +597,7 @@ class Trainer:
                 checkpoint = self.checkpoint()
             # Resume never changes the learning-rate horizon; stop_after pauses it.
             self.validate(checkpoint)
+            self._retain_checkpoints(checkpoint)
             while self.successful_updates < target:
                 row = self.step()
                 step = self.successful_updates
@@ -529,6 +608,7 @@ class Trainer:
                                           checkpoint_sha256=sha256(checkpoint))
                 if step % t["validate_every"] == 0 or step == target:
                     self.validate(checkpoint)
+                    self._retain_checkpoints(checkpoint)
                 if step == 1 or step % t["diagnostics_every"] == 0 or step == target:
                     print(f"{self.config['run_id']} step={step}/{total} loss={row['loss']:.7g} lr={row['lr']:.3g}", flush=True)
             self._update_manifest("completed" if target == total else "paused",

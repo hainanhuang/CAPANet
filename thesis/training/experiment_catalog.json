@@ -1,0 +1,465 @@
+{
+  "schema": "sr-experiment-catalog-v1",
+  "protocol_version": "P-3090-source-v1",
+  "execution_order": [
+    "TR01",
+    "TR02",
+    "TR03",
+    "TR04",
+    "EX-C01",
+    "TR05",
+    "TR06",
+    "TR07",
+    "TR26",
+    "TR24",
+    "TR25",
+    "TR08",
+    "TR09",
+    "TR10",
+    "TR11",
+    "TR12",
+    "TR13",
+    "TR14",
+    "TR15",
+    "TR16",
+    "TR17",
+    "TR18",
+    "TR19",
+    "TR20",
+    "TR21",
+    "TR22",
+    "TR23"
+  ],
+  "selection_rule": "highest DIV2K validation Y-PSNR among R1-B/C; exact tie lower same-panel full wall latency; then variant name",
+  "runs": [
+    {
+      "run_id": "TR01",
+      "experiment_id": "EX-R01",
+      "phase": "core_r1",
+      "variant": "R0",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "EX-P01",
+        "EX-P02",
+        "EX-P03"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR02",
+      "experiment_id": "EX-R01",
+      "phase": "core_r1",
+      "variant": "R1-A",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "EX-P01",
+        "EX-P02",
+        "EX-P03"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR03",
+      "experiment_id": "EX-R01",
+      "phase": "core_r1",
+      "variant": "R1-B",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "EX-P01",
+        "EX-P02",
+        "EX-P03"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR04",
+      "experiment_id": "EX-R01",
+      "phase": "core_r1",
+      "variant": "R1-C",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "EX-P01",
+        "EX-P02",
+        "EX-P03"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR05",
+      "experiment_id": "EX-R02",
+      "phase": "core_r2",
+      "variant": "R2",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "EX-C01"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR06",
+      "experiment_id": "EX-R02",
+      "phase": "core_r2",
+      "variant": "FFN",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "EX-C01"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR07",
+      "experiment_id": "EX-R02",
+      "phase": "core_r2",
+      "variant": "Fuse",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "EX-C01"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR08",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R0",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR01"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR09",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R0",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR01"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR10",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R1-A",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR02"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR11",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R1-A",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR02"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR12",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R1-S",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR03_or_TR04"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR13",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R1-S",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR03_or_TR04"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR14",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R2",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR15",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "R2",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR16",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "FFN",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR06"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR17",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "FFN",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR06"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR18",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "Fuse",
+      "scale": 4,
+      "seed": 3408,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR07"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR19",
+      "experiment_id": "EX-S01",
+      "phase": "repeat",
+      "variant": "Fuse",
+      "scale": 4,
+      "seed": 3409,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR07"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR20",
+      "experiment_id": "EX-M01",
+      "phase": "multiscale",
+      "variant": "R1-S",
+      "scale": 2,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR21",
+      "experiment_id": "EX-M01",
+      "phase": "multiscale",
+      "variant": "R2",
+      "scale": 2,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR22",
+      "experiment_id": "EX-M01",
+      "phase": "multiscale",
+      "variant": "R1-S",
+      "scale": 3,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR23",
+      "experiment_id": "EX-M01",
+      "phase": "multiscale",
+      "variant": "R2",
+      "scale": 3,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": true,
+      "depends_on": [
+        "TR03",
+        "TR04",
+        "TR05"
+      ],
+      "conditional_claim": null
+    },
+    {
+      "run_id": "TR24",
+      "experiment_id": "EX-A01",
+      "phase": "mechanism_candidate",
+      "variant": "R1-A",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {
+        "stage_lengths": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR01",
+        "TR02"
+      ],
+      "conditional_claim": "stage_length"
+    },
+    {
+      "run_id": "TR25",
+      "experiment_id": "EX-A01",
+      "phase": "mechanism_candidate",
+      "variant": "R1-A",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {
+        "stage_lengths": [
+          6,
+          6
+        ]
+      },
+      "requires_selection": false,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR01",
+        "TR02"
+      ],
+      "conditional_claim": "stage_length"
+    },
+    {
+      "run_id": "TR26",
+      "experiment_id": "EX-A02",
+      "phase": "mechanism_candidate",
+      "variant": "R1-fixed-ranking",
+      "scale": 4,
+      "seed": 3407,
+      "overrides": {},
+      "requires_selection": true,
+      "requires_calibration": false,
+      "depends_on": [
+        "TR03",
+        "TR04"
+      ],
+      "conditional_claim": "selection_update"
+    }
+  ]
+}

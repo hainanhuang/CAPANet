@@ -1,37 +1,57 @@
 {
-  "schema": "r1-experiment-v1",
+  "schema": "sr-experiment-v2",
   "run_id": "TR02",
-  "protocol_version": "P-3090-formal-v1",
-  "purpose": "formal_candidate",
+  "protocol_version": "P-3090-source-v1",
+  "purpose": "formal",
   "seed": 3407,
+  "experiment": {
+    "experiment_id": "EX-R01",
+    "catalog_sha256": "07332453efd83904413b7072e7ac277a6b180d026f633e16f92bf52c6bcb08b5",
+    "initialization": "scratch",
+    "checkpoint_rule": "final_successful_update",
+    "conditional_claim": null,
+    "dependencies": {}
+  },
   "model": {
     "factory": "thesis.training.model:build_r1",
     "variant": "R1-A",
     "scale": 4,
+    "base_variant": null,
     "overrides": {},
     "shared_initialization": "global-layer-v1"
   },
   "train": {
-    "total_updates": 500000,
+    "total_updates": 250000,
     "patch_size": 64,
-    "effective_batch": 16,
+    "effective_batch": 64,
     "microbatch": 1,
     "augment": true,
     "loss": "l1",
     "lr": 0.0002,
-    "min_lr": 1e-06,
+    "min_lr": 0.0,
     "betas": [
       0.9,
       0.99
     ],
     "eps": 1e-08,
     "weight_decay": 0.0,
-    "validate_every": 25000,
+    "validate_every": 2500,
     "save_every": 25000,
     "diagnostics_every": 100,
     "bootstrap_count": 32,
     "center_updates": true,
     "deterministic": true,
-    "tf32": false
+    "tf32": false,
+    "scheduler": {
+      "type": "multistep",
+      "milestones": [
+        125000,
+        200000,
+        225000,
+        237500
+      ],
+      "gamma": 0.5
+    },
+    "checkpoint_retention": "anchors_and_latest"
   }
 }

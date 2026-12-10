@@ -47,8 +47,11 @@ def main():
         assert f"「{original}」" in match[0][2]
 
     links = 0
+    # Training counts alone do not identify a legacy method task. The author
+    # authorized proposal/CATANet configuration references on 2026-12-10;
+    # preserve the checks for old modules/routes, not a blacklist of numbers.
     legacy_task = re.compile(
-        r"\b(?:DPR|PFSA|LMR)\b|HF\s*→|LF\s*→|800K|250K|"
+        r"\b(?:DPR|PFSA|LMR)\b|HF\s*→|LF\s*→|"
         r"No TAB|Dense CAPA|routing_mode|focus_mode|level_head_split|"
         r"全局原型分支|三级\s*PFSA|三个研究问题|三条研究主线|"
         r"旧模块任务保留|旧倍率微调路线作为历史核验保留"
