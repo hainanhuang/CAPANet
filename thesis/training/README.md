@@ -1,5 +1,7 @@
 # 统一训练、评测与结果汇总
 
+当前六组核心实验使用 `prepare-core`，配置和评测口径见[六组运行入口](EXPERIMENTS.md)。以下按 B/C 结果选型、按延迟选宽度的流程用于原 26 次训练扩展协议。
+
 本目录实现R0、R1-A/B/C、R2、FFN、Fuse及机制消融共用的成对图像加载、训练/梯度累积、中心事务、完整恢复、逐图评测、完整前向计时、候选诊断及结果汇总。它调用现有`R1ProgressiveReference`接口，不改模型定义或旧开题BasicSR流水线。本轮授权范围是用户确认GPU模型能力后的其余实验程序，不新增模型移植论证。
 
 2026-12-10正式配置已发布：250K成功更新、有效batch64、MultiStep。按 [逐批实验入口](EXPERIMENTS.md)使用`prepare → train → select-r1 → calibrate-ffn → prepare`生成26个run的配置；需要首轮结果的配置保持依赖待解析，不预选B/C或FFN宽度。以下pilot示例保留为工程调试入口。

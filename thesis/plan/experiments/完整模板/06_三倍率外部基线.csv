@@ -1,0 +1,25 @@
+﻿方法,倍率,来源类型,种子数,Set5 PSNR (dB),Set5 SSIM,Set14 PSNR (dB),Set14 SSIM,BSD100 PSNR (dB),BSD100 SSIM,Urban100 PSNR (dB),Urban100 SSIM,Manga109 PSNR (dB),Manga109 SSIM,权重 / 文献表号 / 评价协议,来源差异 / 缺测原因,文献或重测参数量 (K)
+RFDN,2,文献报告,,38.05,0.9606,33.68,0.9184,32.16,0.8994,32.12,0.9278,38.88,0.9773,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,530
+RFDN,2,共同脚本重测,,,,,,,,,,,,,,
+RFDN,3,文献报告,,34.41,0.9273,30.34,0.8420,29.09,0.8050,28.21,0.8525,33.67,0.9449,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,540
+RFDN,3,共同脚本重测,,,,,,,,,,,,,,
+RFDN,4,文献报告,,32.24,0.8952,28.61,0.7819,27.57,0.7360,26.11,0.7858,30.58,0.9089,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,550
+RFDN,4,共同脚本重测,,,,,,,,,,,,,,
+SwinIR-light,2,文献报告,,38.14,0.9611,33.86,0.9206,32.31,0.9012,32.76,0.9340,39.12,0.9783,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,878
+SwinIR-light,2,共同脚本重测,,,,,,,,,,,,,,
+SwinIR-light,3,文献报告,,34.62,0.9289,30.54,0.8463,29.20,0.8082,28.66,0.8624,33.98,0.9478,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,886
+SwinIR-light,3,共同脚本重测,,,,,,,,,,,,,,
+SwinIR-light,4,文献报告,,32.44,0.8976,28.77,0.7858,27.69,0.7406,26.47,0.7980,30.92,0.9151,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,897
+SwinIR-light,4,共同脚本重测,,,,,,,,,,,,,,
+CATANet,2,文献报告,,38.28,0.9617,33.99,0.9217,32.37,0.9023,33.09,0.9372,39.37,0.9784,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,477
+CATANet,2,共同脚本重测,,,,,,,,,,,,,,
+CATANet,3,文献报告,,34.75,0.9300,30.67,0.8481,29.28,0.8101,29.04,0.8689,34.40,0.9499,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,550
+CATANet,3,共同脚本重测,,,,,,,,,,,,,,
+CATANet,4,文献报告,,32.58,0.8998,28.90,0.7880,27.75,0.7427,26.87,0.8081,31.31,0.9183,CATANet 表 2，普通推理；https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CATANet_Efficient_Content-Aware_Token_Aggregation_for_Lightweight_Image_Super-Resolution_CVPR_2025_paper.pdf,公开模型；本文比较使用文献报告的训练设置,535
+CATANet,4,共同脚本重测,,,,,,,,,,,,,,
+PFT-light,2,文献报告,,38.36,0.9620,34.19,0.9232,32.43,0.9030,33.67,0.9411,39.55,0.9792,PFT 表 2，PFT-light 普通推理；https://arxiv.org/abs/2503.20337,公开模型；本文比较使用文献报告的训练设置,776
+PFT-light,2,共同脚本重测,,,,,,,,,,,,,,
+PFT-light,3,文献报告,,34.81,0.9305,30.75,0.8493,29.33,0.8116,29.43,0.8759,34.60,0.9510,PFT 表 2，PFT-light 普通推理；https://arxiv.org/abs/2503.20337,公开模型；本文比较使用文献报告的训练设置,783
+PFT-light,3,共同脚本重测,,,,,,,,,,,,,,
+PFT-light,4,文献报告,,32.63,0.9005,28.92,0.7891,27.79,0.7445,27.20,0.8171,31.51,0.9204,PFT 表 2，PFT-light 普通推理；https://arxiv.org/abs/2503.20337,公开模型；本文比较使用文献报告的训练设置,792
+PFT-light,4,共同脚本重测,,,,,,,,,,,,,,

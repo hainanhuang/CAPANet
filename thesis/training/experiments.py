@@ -8,6 +8,8 @@ from .config import resolve_config
 
 
 PROTOCOL = "P-3090-source-v1"
+CORE_PROTOCOL = "P-3090-core-v1"
+CORE_RUNS = ("TR01", "TR02", "TR03", "TR05", "TR06", "TR07")
 CATALOG_PATH = Path(__file__).with_name("experiment_catalog.json")
 FORMAL_TRAIN = dict(total_updates=250000, patch_size=64, effective_batch=64, microbatch=1,
     augment=True, loss="l1", lr=2e-4, min_lr=0.0, betas=[0.9, 0.99], eps=1e-8,
@@ -105,10 +107,14 @@ def prepare(output, *, selection=None, calibration=None, microbatch=1,
             item.update(config=f"{row['run_id']}.json", config_sha256=object_hash(config))
             configs.append((item["config"], config))
         rows.append(item)
+    return _write_release(output, PROTOCOL, rows, configs)
+
+
+def _write_release(output, protocol, rows, configs):
     output.mkdir(parents=True, exist_ok=True)
     for name, config in configs:
         write_json(output / name, config)
-    report = dict(schema="sr-prepared-queue-v1", protocol_version=PROTOCOL,
+    report = dict(schema="sr-prepared-queue-v1", protocol_version=protocol,
                   catalog_sha256=sha256(CATALOG_PATH), runs=rows,
                   ready=sum(r["status"] == "ready" for r in rows),
                   blocked=sum(r["status"] != "ready" for r in rows),
@@ -117,9 +123,35 @@ def prepare(output, *, selection=None, calibration=None, microbatch=1,
     return report
 
 
+def _core_config(row, microbatch, factory):
+    config = build_config(row, microbatch=microbatch, factory=factory,
+                          selected_variant="R1-B", ffn_dim=103)
+    config["protocol_version"] = CORE_PROTOCOL
+    config["experiment"]["design"] = "prespecified-base-and-capacity"
+    return config
+
+
+def prepare_core(output, *, microbatch=1, factory="thesis.training.model:build_r1"):
+    """Release the prespecified ×4 comparisons in their own protocol."""
+    output = Path(output)
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError("prepare output must be empty; use a new configuration release")
+    rows, configs = [], []
+    for row in catalog()["runs"]:
+        if row["run_id"] not in CORE_RUNS:
+            continue
+        config = _core_config(row, microbatch, factory)
+        name = f"{row['run_id']}.json"
+        rows.append(dict(row, requires_selection=False, requires_calibration=False,
+                         depends_on=["EX-P01", "EX-P02", "EX-P03"], status="ready",
+                         reasons=[], config=name, config_sha256=object_hash(config)))
+        configs.append((name, config))
+    return _write_release(output, CORE_PROTOCOL, rows, configs)
+
+
 def validate_formal_config(config):
     """Recheck generated dependencies when training starts, not only on release."""
-    if config["protocol_version"] != PROTOCOL:
+    if config["protocol_version"] not in (PROTOCOL, CORE_PROTOCOL):
         return
     if config["purpose"] != "formal":
         raise ValueError("released protocol requires purpose=formal")
@@ -127,6 +159,11 @@ def validate_formal_config(config):
     row = next((r for r in catalog()["runs"] if r["run_id"] == config["run_id"]), None)
     if row is None:
         raise ValueError("formal run absent from experiment catalog")
+    if config["protocol_version"] == CORE_PROTOCOL:
+        if row["run_id"] not in CORE_RUNS or config != _core_config(
+                row, config["train"]["microbatch"], config["model"]["factory"]):
+            raise ValueError("formal configuration differs from prespecified core protocol")
+        return
     deps = config["experiment"].get("dependencies", {})
     expected = {name for name, needed in (("selection", row["requires_selection"]),
                                           ("calibration", row["requires_calibration"])) if needed}

@@ -62,6 +62,10 @@ def parser():
     prepare.add_argument("--microbatch", type=int, default=1)
     prepare.add_argument("--factory", default="thesis.training.model:build_r1")
     prepare.add_argument("--include-mechanisms", action="store_true")
+    core = sub.add_parser("prepare-core", help="release six prespecified ×4 experiments")
+    core.add_argument("--output", required=True)
+    core.add_argument("--microbatch", type=int, default=1)
+    core.add_argument("--factory", default="thesis.training.model:build_r1")
     select = sub.add_parser("select-r1", help="record R1-B/C choice from matched final validation and timing")
     select.add_argument("--evaluations", nargs=2, required=True)
     select.add_argument("--benchmarks", nargs=2, required=True)
@@ -91,6 +95,9 @@ def main(argv=None):
         result = prepare(args.output, selection=args.selection, calibration=args.calibration,
                          microbatch=args.microbatch, factory=args.factory,
                          include_mechanisms=args.include_mechanisms)
+    elif args.command == "prepare-core":
+        from .experiments import prepare_core
+        result = prepare_core(args.output, microbatch=args.microbatch, factory=args.factory)
     elif args.command == "select-r1":
         from .decisions import select_r1
         result = select_r1(args.evaluations, args.benchmarks, args.output)

@@ -1,5 +1,26 @@
 # 正式实验运行入口
 
+## 当前六组核心实验
+
+`P-3090-core-v1` 固定用 R1-B（ρ=0.75）作为 R2、FFN、Fuse 的载体。普通 FFN 从 96 增宽到 103，解析新增参数约 8,064，与 R2 约 7,572 的增量接近。两者的实际延迟与显存分别测量。粗分支采用 r=2、d_c=24，R2 门控和 Fuse 融合系数均从 0.1 起步。这些配置在查看结果前固定。
+
+在 RTX 3090 上将 `your_gpu_package:build_model` 换为已验证的 GPU 工厂，使用同一份 ×4 数据清单。示例从保守的单样本微批量起步，累积至有效 batch 64。以下训练命令以 TR01 为例，依次替换 `run` 为 TR02、TR03、TR05、TR06、TR07，各用独立目录。
+
+```bash
+python -m thesis.training prepare-core --output releases/core-v1 --factory your_gpu_package:build_model
+run=TR01
+python -m thesis.training train --config "releases/core-v1/$run.json" --manifest pairs.csv --data-root /data --device cuda --output "runs/P-3090-core-v1/$run/attempt01" --allow-formal
+```
+
+六组沿用下文的共同训练配方，在最终 250K 步取权重。DIV2K 验证曲线、逐图评价和原始时序随运行目录保存。[核心结果 CSV](../plan/experiments/完整模板/01_核心实验结果.csv) 只填以下两类结果。
+
+- 五库质量：对同一最终权重运行 `evaluate --split test`，分别填写 Set5、Set14、BSD100、Urban100、Manga109 的完整逐图 Y-PSNR / Y-SSIM 均值，预期图数依次为 5、14、100、100、109。缺图时保留日志，汇总格留空。
+- GPU 成本：运行 `benchmark --split val --dataset DIV2K --patch-size 128`，统一 RTX 3090、FP32、TF32 关闭、batch 1、LR 128×128、同一面板。每图预热 20 次，测 3 个窗口，每窗口 100 次。填写可训练参数个数、同步完整前向平均毫秒、峰值 allocated 字节除以 1,048,576 后的 MiB。最后一列附对应 run 目录。
+
+后三组分别独立训练，R1-B 的比较结果直接引用 TR03。该批次支持单种子 ×4 的内部比较。跨种子、跨倍率、外部比较、端侧性能及按延迟校准宽度可按需进入下列扩展协议。
+
+## 原 26 次训练扩展协议
+
 2026-12-10发布：`P-3090-source-v1`。作者已确认可以运行真实实验，当前文件负责说明配置和批次执行。程序检查使用CPU小型配对图，实际3090质量/速度由运行记录给出。
 
 ## 固定配方

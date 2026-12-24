@@ -12,6 +12,27 @@ from thesis.training.experiments import (PROTOCOL, FORMAL_TRAIN, catalog, build_
 
 
 class ExperimentConfigTests(unittest.TestCase):
+    def test_core_release_prespecifies_six_models_without_full_protocol_decisions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run([sys.executable, "-m", "thesis.training", "prepare-core",
+                            "--output", directory], check=True, capture_output=True)
+            root = Path(directory)
+            queue = json.loads((root / "queue.json").read_text())
+            self.assertEqual((queue["ready"], queue["blocked"]), (6, 0))
+            self.assertEqual([r["run_id"] for r in queue["runs"]],
+                             ["TR01", "TR02", "TR03", "TR05", "TR06", "TR07"])
+            for item in queue["runs"]:
+                config = resolve_config(root / item["config"])
+                self.assertNotEqual(config["protocol_version"], PROTOCOL)
+                self.assertEqual(config["train"], FORMAL_TRAIN)
+                validate_formal_config(config)
+            ffn = resolve_config(root / "TR06.json")
+            self.assertEqual(ffn["model"]["base_variant"], "R1-B")
+            self.assertEqual(ffn["model"]["overrides"]["ffn_dim"], 103)
+            ffn["model"]["base_variant"] = "R1-C"
+            with self.assertRaisesRegex(ValueError, "prespecified core"):
+                validate_formal_config(ffn)
+
     def test_catalog_models_scales_seeds_and_mechanisms(self):
         rows = catalog()["runs"]
         configs = [build_config(row, selected_variant="R1-C", ffn_dim=103) for row in rows]
