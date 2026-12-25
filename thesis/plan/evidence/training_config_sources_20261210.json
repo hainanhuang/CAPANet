@@ -138,7 +138,7 @@
   "implementation_update": {
     "protocol_version": "P-3090-source-v1",
     "status": "implemented_and_local_checks_passed",
-    "entry": "thesis/training/EXPERIMENTS.md",
+    "entry": "sr_experiments/docs/EXPERIMENTS.md",
     "historical_source_hashes": "Source-time snapshots; current_config/current_engine hashes predate implementation and are not current-file verification claims"
   }
 }

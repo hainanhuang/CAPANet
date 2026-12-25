@@ -2,7 +2,7 @@
 
 后续普通FFN容量与阶段末融合参照已完成合成检查，见 [参照说明](README-controls.md)。本页保留R2版本的接口和验证记录。
 
-[r2_reference.py](r2_reference.py)在R1共同骨架上加入每阶段粗描述和逐层Q/K引导，继承明确指定的R1-A/B/C或R0阶段/收缩配置。模型仍使用CPU/FP32合成正确性检查，默认r=2、d_c=24、g_init=0.1为可追溯调试起点；没有选择最终R1赢家或正式最优数值。
+[r2_reference.py](../../sr_experiments/implementation/r2_reference.py)在R1共同骨架上加入每阶段粗描述和逐层Q/K引导，继承明确指定的R1-A/B/C或R0阶段/收缩配置。模型仍使用CPU/FP32合成正确性检查，默认r=2、d_c=24、g_init=0.1为可追溯调试起点；没有选择最终R1赢家或正式最优数值。
 
 ## 复跑与交付
 
@@ -12,7 +12,7 @@
 /Users/bytedance/workspace/minimind/.venv/bin/python thesis/implementation/verify_r2_reference.py
 ```
 
-验证器 [verify_r2_reference.py](verify_r2_reference.py)保存 [七组机器报告](artifacts/r2_verification.json)、未训练调试检查点`artifacts/r2_debug.pt`和 [R2-A](r2_a_debug.json)/[R2-B](r2_b_debug.json)/[R2-C](r2_c_debug.json)配置。依赖同 [requirements.txt](requirements.txt)，检查点不纳入Git，可复跑生成。报告记录源码/配置哈希、独立输入随机流、分层量级和梯度。
+验证器 [verify_r2_reference.py](../../sr_experiments/implementation/verify_r2_reference.py)保存 [七组机器报告](artifacts/r2_verification.json)、未训练调试检查点`artifacts/r2_debug.pt`和 [R2-A](r2_a_debug.json)/[R2-B](r2_b_debug.json)/[R2-C](r2_c_debug.json)配置。依赖同 [requirements.txt](requirements.txt)，检查点不纳入Git，可复跑生成。报告记录源码/配置哈希、独立输入随机流、分层量级和梯度。
 
 R1原模块保持不变。共有层按相同名称派生的随机流初始化，新增粗参数使用独立角色流；粗末投影不按层内残差缩小，逐层标量初始化为logit(g_init)。默认R2包含276708个可训练参数，比同配置R1增加7572，等于3(2×48×24+9×24)+12；这不代表运行成本增加比例。
 

@@ -1,6 +1,6 @@
 # 普通FFN容量与阶段末融合参照
 
-[control_references.py](control_references.py)补齐已接受的R1-FFN和R1-Fuse定义，与R1、R2形成四类参考实现。它们继承明确指定的R0/A/B/C配置，当前仅使用合成输入、CPU/FP32核对数学行为，不代表质量比较或预算已匹配。
+[control_references.py](../../sr_experiments/implementation/control_references.py)补齐已接受的R1-FFN和R1-Fuse定义，与R1、R2形成四类参考实现。它们继承明确指定的R0/A/B/C配置，当前仅使用合成输入、CPU/FP32核对数学行为，不代表质量比较或预算已匹配。
 
 ## 复跑与实例
 

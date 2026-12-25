@@ -17,7 +17,7 @@
 | 方法定义检查与风险 | [逻辑审查](review/方法方案V1逻辑审查.md) |
 | 六章职责与写作依赖 | [章节大纲](outline.md) |
 | 已完成交付与验证记录 | [进度记录](progress.md) |
-| 正式训练配置和逐批命令 | [配置执行入口](../training/EXPERIMENTS.md)；旧[协议草案](experiment-protocol.md)保留为历史参考 |
+| 正式训练配置和逐批命令 | [配置执行入口](../../sr_experiments/README.md)；旧[协议草案](experiment-protocol.md)保留为历史参考 |
 | 已完成的实现检查 | [R1-A/B/C及中心状态](../implementation/README-progressive.md)，合成输入与来源、CPU/FP32 |
 | 正文草稿 | [第3章3.1—3.7](../chapters/03-阶段式内容路由与渐进交互选择.md)，方法部分待作者审阅 |
 | 已完成R2检查 | [R2说明与报告](../implementation/README-r2.md)，七组CPU/FP32合成检查 |
@@ -27,8 +27,8 @@
 | 扩展实验与原始记录 | [RTX3090扩展方案](RTX3090实验执行方案.md)、[原26次候选清单](experiments/rtx3090-training-runs.csv)、[数据记录规范](实验数据记录规范.md) |
 | 填写实验结果 | [核心实验结果 CSV](experiments/完整模板/01_核心实验结果.csv)，每个模型一行，填写五库质量、参数量、延迟、显存和记录目录 |
 | 正式实验结果模板 | [下载结果表 CSV](experiments/全部实验数据模板.zip) 或查看[逐表索引](experiments/完整模板/00_填表索引.csv)。首批六组填核心结果表；扩展实验按实际完成的五库测试、效率测量、消融、真机与样例分析填写。 |
-| 统一实验程序 | [训练、恢复、评测与汇总说明](../training/README.md)，含全部模型/消融接入及26个run配置生成，正式配方已发布 |
-| 下一实质执行 | 按[配置执行入口](../training/EXPERIMENTS.md)用 `prepare-core` 生成 TR01/02/03/05/06/07 六份配置 |
+| 统一实验程序 | [独立项目 sr_experiments](../../sr_experiments/README.md)，六组核心实验共用模型工厂、训练器、评测程序和启动器。项目内也保留原 26 项候选配置的生成入口 |
+| 下一实质执行 | 在 3090 上运行 `python -m tools.prepare_core --data-root /实际数据根目录`，再以 TR01 为首组启动 |
 | 文献与贡献依据 | [证据任务包](task-packets/literature-contribution-evidence.md)及 [R1 原文核对](review/前序方法差异与贡献证据.md)，完整范围未验收 |
 | 开题版本内部留档 | [归档说明与校验入口](../archive/proposal-20261204/README.md)，旧成果不纳入最终论文 |
 

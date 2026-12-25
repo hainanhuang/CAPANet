@@ -1,6 +1,6 @@
 # 四类模型的训练前数值诊断
 
-本页说明 [诊断脚本](diagnose_numerical_readiness.py) 的运行方式。实际观测和解释见 [数值诊断报告](../plan/review/四类模型数值诊断.md)。这是合成输入上的数值测量，不是超分质量比较或正式训练。
+本页说明 [诊断脚本](../../sr_experiments/implementation/diagnose_numerical_readiness.py) 的运行方式。实际观测和解释见 [数值诊断报告](../plan/review/四类模型数值诊断.md)。这是合成输入上的数值测量，不是超分质量比较或正式训练。
 
 ## 复跑
 

@@ -12,7 +12,7 @@
 | 默认与实例 | 已形成R1/R2可运行调试实例，完整正式实例待落实 | [R1说明](../implementation/README-progressive.md)及 [R2说明](../implementation/README-r2.md)登记默认、常数、初始化与随机流；真实中心清单、参照预算和正式协议未完成 |
 | 文献与贡献 | 进行中：R1首轮核对已交付，完整证据并行补齐 | CATANet/PFT方法及元信息已核对，最新取舍接受范围见讨论记录；R2/补充来源/全面新颖性未完成 |
 | 训练硬件与实验规划 | RTX 3090，当前批次为六次独立训练 | [六组结果表](experiments/完整模板/01_核心实验结果.csv)预填比较条件；原 26 次候选队列供扩展使用 |
-| 训练协议 | `P-3090-core-v1` 固定 R1-B 和 FFN-103 | [运行入口](../training/EXPERIMENTS.md)，沿用 250K×64/MultiStep，实际延迟及显存由同机测量获得 |
+| 训练协议 | `P-3090-core-v1` 固定 R1-B 和 FFN-103 | [运行入口](../../sr_experiments/README.md)，沿用 250K×64/MultiStep，实际延迟及显存由同机测量获得 |
 | 新模型实现、效果与效率 | 四类合成参考检查与数值诊断已交付，预算校准及效果/效率待执行 | CPU/FP32、合成来源；已有SGD提交接口及本轮固定中心短程Adam诊断，不是正式训练 |
 | 手机 | 设备已确定，运行验证待执行 | 一加 Ace 3；新方法导出、运行时和同机比较均未完成 |
 | 正文 | 第3章3.1—3.7及第4章4.1—4.6草稿已形成，待作者审阅 | 分别6855/6485汉字、17/16公式；4.6已随参照补充，真实实验、引用/图及完整章节未验收 |
@@ -21,9 +21,12 @@
 
 ### 2026-12-24 实验交接
 
+2026-12-25 已将六组实验的模型、训练恢复、评测、上机工具及 CPU 参考检查合并到[统一实验工程](../../sr_experiments/README.md)。六组一次准备数据和测速面板，按 TR 编号分别保存权重、日志及结果。项目已在仓库外独立运行测试；训练和上机命令统一在 `sr_experiments/` 下执行，既有报告保存在论文目录。下方 TR01 准备记录保留其当时的检查范围。
+
 - **已完成**：`prepare-core` 可一次生成 TR01、TR02、TR03、TR05、TR06、TR07 六份配置。本地 60 项训练程序测试通过。正式结果模板已连续编号，[00 填表索引](experiments/完整模板/00_填表索引.csv)对应 01—18 共 18 张结果表。06 表单列外部文献值，训练检查随运行日志保存。
 - **待实测**：当前处于 S3 实验阶段，[01 核心实验结果](experiments/完整模板/01_核心实验结果.csv)的六行实测栏均为空。
-- **下一步**：在 RTX 3090 上先跑 TR01（R0），按 ×4、种子 3407、有效 batch 64 训练至 250K 次成功更新。用最终权重取得五库逐库 Y-PSNR、Y-SSIM 和 LR 128×128、batch 1 的完整前向延迟及峰值显存，连同参数量和原始记录目录填入 01 表第一行。随后以同一口径完成 TR02、TR03，再做 TR05、TR06、TR07。[运行命令](../training/EXPERIMENTS.md)
+- **TR01 上机准备**：[正式配方](../../sr_experiments/configs/TR01.json)和[目标机步骤](../../sr_experiments/README.md)已就绪。本机对完整 R0 完成 CPU 前向和反向，统计可训练参数 269,136 个。合成配对检验覆盖 800/100 张 DIV2K 与五库共 328 张的清单规模、缺图处理和固定测速面板，小型 R0 用例核对了跨进程恢复状态。目标机的 GPU 工厂、真实配对和短训仍待现场核验。
+- **下一步**：在 RTX 3090 上先跑 TR01（R0），按 ×4、种子 3407、有效 batch 64 训练至 250K 次成功更新。用最终权重取得五库逐库 Y-PSNR、Y-SSIM 和 LR 128×128、batch 1 的完整前向延迟及峰值显存，连同参数量和原始记录目录填入 01 表第一行。随后以同一口径完成 TR02、TR03，再做 TR05、TR06、TR07。[运行命令](../../sr_experiments/README.md)
 
 ## 已完成设计交付
 
@@ -287,7 +290,7 @@
 ## R1-A FP32 最小参考实现（2026-12-06）
 
 - 作者要求：方案讨论已结束，继续下一步。按既定任务包进入S2方法实现及S5正确性审阅，不重新讨论已接受结构，不启动正式训练。
-- 产物：[独立实现及说明](../implementation/README.md)、[显式调试配置](../implementation/r1_a_debug.json)、[验证器](../implementation/verify_r1_reference.py)、[机器报告](../implementation/artifacts/r1_a_verification.json)。调试检查点保存于实现目录的artifacts，包含配置、权重、中心、启动标记与初始化随机流状态，可复跑生成，未纳入Git。
+- 产物：[独立实现及说明](../implementation/README.md)、[显式调试配置](../implementation/r1_a_debug.json)、[验证器](../../sr_experiments/implementation/verify_r1_reference.py)、[机器报告](../implementation/artifacts/r1_a_verification.json)。调试检查点保存于实现目录的artifacts，包含配置、权重、中心、启动标记与初始化随机流状态，可复跑生成，未纳入Git。
 - 范围：共同骨架、3×4阶段、逐图余弦路由/排序/有界候选、当前层Q/K/V、局部及FFN路径、位置还原、×4头、中心冻结和严格保存恢复。每次普通前向不收集或提交中心统计。旧源码、权重及归档未改动。
 - 实例：沿用V1适用算子默认，ε/τ=1e-6，显式fan-in均匀初始化，local/W_O/W2初始化乘0.1；β=0.99只作为元信息保留。权重、临时中心与合成输入分别使用稳定角色子流/独立种子610601、610602、610603。Python3.9.6、PyTorch2.8.0、macOS arm64 CPU/FP32、单线程确定性执行；使用现有环境，不安装或修改外部依赖环境。
 - 验收：六组检查通过，涵盖人工同分/无方向/负得分/阈值/填充样本、多种尺寸及批内独立、M=48实际候选、固定同候选显式掩码输出/反向参照、单候选Q/K梯度边界、多候选全网梯度、诊断/模式切换/保存加载无状态污染、缺失状态和非有限输入拒绝。
@@ -315,7 +318,7 @@
 
 ### 本轮交付与验收
 
-- 代码：[r1_progressive.py](../implementation/r1_progressive.py)实现R0/A/B/C、逐层收缩、中心由浅到深启动、有效方向收集/去重、成功后一次提交、失败清空及严格检查点。四份显式调试配置与接口说明见 [使用说明](../implementation/README-progressive.md)。原R1-A模块未修改，精确回归通过。
+- 代码：[r1_progressive.py](../../sr_experiments/implementation/r1_progressive.py)实现R0/A/B/C、逐层收缩、中心由浅到深启动、有效方向收集/去重、成功后一次提交、失败清空及严格检查点。四份显式调试配置与接口说明见 [使用说明](../implementation/README-progressive.md)。原R1-A模块未修改，精确回归通过。
 - 检查：[八组报告](../implementation/artifacts/r1_progressive_verification.json)覆盖真实M=48的B序列48/36/27/21、C序列48/24/12/12；固定同候选显式参照输出最大差分别2.98e-7、3.58e-7，梯度最大差均约5.59e-9。当前AV不受下层选择追溯截断，阶段重新建候选，R0逐层刷新。
 - 中心：验证未单位化均值、空/近零/抵消保持、合成参考不足P和零有效、深层启动失败回滚；同事件重计算不重复统计，不同事件/槽位分别计数。大小[2,1]微批次分别真实反向与合并批次统计/梯度在声明容差内一致，真实activation checkpoint前向回放两次未重复计数；一次合成SGD步骤与显式提交衔接通过。仅此接口检查，不是正式训练。
 - 数值与恢复：B/C小配置覆盖×2/×3/×4、极小/窄图/非整除尺寸及批内候选独立；完整配置多候选反向有限。保存加载输出差0，缺失来源/身份/中心状态和未提交保存均拒绝。全零输入约6.12×10¹²的大梯度仍存在，未宣称稳定性已解决。
@@ -341,7 +344,7 @@
 
 ### 本轮R2交付与验收
 
-- 实现：[r2_reference.py](../implementation/r2_reference.py)独立实现粗网格生成、补齐/对齐/裁后RMS、每阶段共享连续T、逐层独立标量、G路由/QK及细来源V，并对中心启动/统计使用实际组合方向。既有R1源码和其报告哈希保持。
+- 实现：[r2_reference.py](../../sr_experiments/implementation/r2_reference.py)独立实现粗网格生成、补齐/对齐/裁后RMS、每阶段共享连续T、逐层独立标量、G路由/QK及细来源V，并对中心启动/统计使用实际组合方向。既有R1源码和其报告哈希保持。
 - 配置与命令：[R2说明](../implementation/README-r2.md)列出继承A/B/C的调试实例及复跑命令，r=2/d_c=24/g_init=0.1为技术起点；未选最优。公共层与中心初值相同，粗分支按独立稳定角色流初始化且末投影未缩小。默认总参数276708，相对R1增加7572，中心标量数量不增加。
 - 验证：[七组报告](../implementation/artifacts/r2_verification.json)覆盖手写池化与半像素几何参照、共享初值/参数、QKV来源和连续梯度、G抵消回退、多倍率/尺寸/完整A-B-C、组合方向bootstrap/事务、检查点与全零输入。R0每层粗生成也作了实际断言。几何最大输出差4.77e-7、梯度差1.19e-6；固定逐层同候选的全网输出最大差1.19e-7，梯度差7.45e-9。
 - 梯度与状态：共享T伴随式误差0，门控伴随式误差约2.27e-13；多候选粗参数及门控有非零梯度，零门控粗梯度为零。G精确抵消时，诊断与普通bootstrap/统计均回退U，Q/K仍取G。中心诊断不污染pending，合成SGD成功后提交、失败清空及初始化回滚检查通过；保存恢复输出差0，缺粗/门控/中心状态拒绝。
@@ -367,7 +370,7 @@
 
 ### 两类参照交付与验收
 
-- 代码：[control_references.py](../implementation/control_references.py)提供显式FFN/Fuse类与配置，既有R1/R2保持；说明/配置/命令见 [参照README](../implementation/README-controls.md)，五组证据见 [机器报告](../implementation/artifacts/control_verification.json)。
+- 代码：[control_references.py](../../sr_experiments/implementation/control_references.py)提供显式FFN/Fuse类与配置，既有R1/R2保持；说明/配置/命令见 [参照README](../implementation/README-controls.md)，五组证据见 [机器报告](../implementation/artifacts/control_verification.json)。
 - FFN只增加中间宽度，Δm=2/7分别m=98/103，参数271440/277200，增量2304/8064=2dDΔm。公共同形初值保持，新矩阵按实际fan-in完整重采，第二投影使用新中间宽度；与相同最终宽度R1输出和输入梯度逐元素一致。
 - Fuse参数276699，比R1增加7563，只有每阶段一个融合标量。入口T一次生成，完整R1阶段结束后加bT，末阶段也执行；独立逐阶段递推输出差0，当前T干预不改变本阶段路由或融合前输出，但影响下一入口。QK仍读RMS(F)，V读F。
 - 数值参照：两类固定同候选显式参照输出最大差均约1.19e-7，FFN/Fuse梯度最大差约7.45e-9/1.49e-8；式（4-16）共享T梯度误差0，融合标量误差约2.33e-10；零b粗梯度零，关闭融合同权重R1回退精确。
@@ -393,7 +396,7 @@
 
 ### 交付与实测范围
 
-- 新增 [诊断脚本](../implementation/diagnose_numerical_readiness.py)、[运行说明](../implementation/README-numerical.md)、[1080条静态及360条轨迹的完整报告](../implementation/artifacts/synthetic_numerical_readiness.json)、[静态CSV](../implementation/artifacts/synthetic_numerical_readiness.csv)与 [中文分析](review/四类模型数值诊断.md)。原四类实现、原检查报告、V1与协议不改。
+- 新增 [诊断脚本](../../sr_experiments/implementation/diagnose_numerical_readiness.py)、[运行说明](../implementation/README-numerical.md)、[1080条静态及360条轨迹的完整报告](../implementation/artifacts/synthetic_numerical_readiness.json)、[静态CSV](../implementation/artifacts/synthetic_numerical_readiness.csv)与 [中文分析](review/四类模型数值诊断.md)。原四类实现、原检查报告、V1与协议不改。
 - 四类共五个实例：R1/R2/FFN Δm=2/7/Fuse，完整48通道、12层、×4、R1-B调试骨架；三个权重种子、1×1和5×7、九种输入、两种MSE目标、正常/固定锚点候选。共有同形参数、输入指纹、配置/源码哈希、实际候选容量及中心隔离均核对。
 - 1080条静态测量全部有限。正常路由黑图压力目标下输入梯度max约6.12e12至1.93e13，全部参数梯度为零；黑图同内容目标损失与梯度为零。非黑参数梯度总L2最大约2.995，不能把输入敏感性当成参数梯度发散。
 - 360条全新Adam轨迹各6步，共2160步，学习率1e-4/1e-3、单个种子、5×7、中心固定；全部完成且参数/优化器状态有限。40条黑图轨迹无参数变化。1e-4的160条非黑轨迹末步损失均下降；1e-3的160条中27条末步上升，最大末步/起点比约3.7958。有限性、短程下降与真实训练稳定性分别陈述，不据此选正式学习率或最佳模型。
@@ -498,12 +501,12 @@
 
 ### 实际交付
 
-- [统一CLI与说明](../training/README.md)：scan/check-data/train/evaluate/benchmark/diagnose/summarize；训练与评测采用相同模型/数据身份，输出manifest、检查点、逐图CSV、原始时序、候选样本和汇总表。
-- [数据模块](../training/data.py)：严格RGB配对与倍率、来源哈希和跨划分身份/像素重复检查，专用随机流裁剪增强、训练中心参考清单。独立测试清单也与checkpoint保存的训练身份/内容查重。
-- [训练恢复](../training/engine.py)：有效batch加权累积、成功后一次中心/调度提交、失败停止留证，原子完整checkpoint；恢复验证模型/中心来源、Adam逐参数状态/步数/超参数、调度、数据采样及Python/NumPy/torch/CUDA随机状态、源码/数据/配置与运行签名。session环境与数据清单归档，拒绝不完整缓存验证和日志超前恢复。
-- [首批配置](../training/configs/pilot/r0_x4.json)及同目录R1-A/B/C、formal目录对应四份，共8份；×4、LR64、有效batch16，2000步pilot/500K formal_candidate显式区分。正式候选需显式allow-formal，不自动启动；未借实现将正式数值标为作者接受。
-- [指标与评测](../training/metrics.py)：量化RGB→Y、倍率裁边、PSNR峰值255、11×11/σ1.5 valid SSIM；逐图失败/不完整结果保留，eval冻结状态检查。完整forward计时和诊断分离；MAC项分别列Conv/Linear、有效/padding QK+AV与路由点积，不冒称完整FLOPs或速度。
-- [汇总](../training/summary.py)：原始逐图重算质量、跨种子mean/std、同种子成对差、训练曲线CSV与时序表，协议/数据面板/倍率/步数/模型结构分组，缺图/重复尝试不作独立重复证据。图形绘制留取得真实数据后进行。
+- [统一CLI与说明](../../sr_experiments/docs/CLI.md)：scan/check-data/train/evaluate/benchmark/diagnose/summarize；训练与评测采用相同模型/数据身份，输出manifest、检查点、逐图CSV、原始时序、候选样本和汇总表。
+- [数据模块](../../sr_experiments/training/data.py)：严格RGB配对与倍率、来源哈希和跨划分身份/像素重复检查，专用随机流裁剪增强、训练中心参考清单。独立测试清单也与checkpoint保存的训练身份/内容查重。
+- [训练恢复](../../sr_experiments/training/engine.py)：有效batch加权累积、成功后一次中心/调度提交、失败停止留证，原子完整checkpoint；恢复验证模型/中心来源、Adam逐参数状态/步数/超参数、调度、数据采样及Python/NumPy/torch/CUDA随机状态、源码/数据/配置与运行签名。session环境与数据清单归档，拒绝不完整缓存验证和日志超前恢复。
+- [首批配置](../../sr_experiments/configs/pilot/r0_x4.json)及同目录R1-A/B/C、formal目录对应四份，共8份；×4、LR64、有效batch16，2000步pilot/500K formal_candidate显式区分。正式候选需显式allow-formal，不自动启动；未借实现将正式数值标为作者接受。
+- [指标与评测](../../sr_experiments/training/metrics.py)：量化RGB→Y、倍率裁边、PSNR峰值255、11×11/σ1.5 valid SSIM；逐图失败/不完整结果保留，eval冻结状态检查。完整forward计时和诊断分离；MAC项分别列Conv/Linear、有效/padding QK+AV与路由点积，不冒称完整FLOPs或速度。
+- [汇总](../../sr_experiments/training/summary.py)：原始逐图重算质量、跨种子mean/std、同种子成对差、训练曲线CSV与时序表，协议/数据面板/倍率/步数/模型结构分组，缺图/重复尝试不作独立重复证据。图形绘制留取得真实数据后进行。
 
 ### 验证与两阶段审阅
 
@@ -558,10 +561,10 @@
 
 ### 实际交付
 
-- [逐批执行入口](../training/EXPERIMENTS.md)及[配置目录](../training/experiment_catalog.json)：prepare输出可执行JSON和26项queue状态；未解析B/C/FFN依赖不生成假定配置。记录完整时可生成26份，机制3项需显式纳入；ready表示配置就绪，不冒称前序实验已经完成。
-- [调度](../training/scheduler.py)与训练器：成功更新驱动MultiStep、严格调度/Adam/中心/RNG恢复；验证点写恢复状态，anchors_and_latest仅清理本session已验证非锚点旧权重，保留来源SHA及所有验证CSV，跨session/未知/未验证文件保留。
-- [模型工厂](../training/model.py)及[固定排名适配](../training/variants.py)：R2/FFN/Fuse、L2/L6、固定首层排名和三倍率；公共层按全局深度初始化，粗分支同role同初值，门控保留0.1；原implementation参考源码未改。
-- [结果依赖](../training/decisions.py)：select-r1只消费完整最终DIV2K验证与匹配3090时序，原始数据重算；calibrate-ffn从头初始化R2/Fuse/FFN五宽度、训练来源启动中心、只前向计时，保存全部尝试并按距离规则选宽度。loader重新核对源文件、模型/配置/中心/时序，pilot/CPU记录不能解除formal依赖。
+- [逐批执行入口](../../sr_experiments/docs/EXPERIMENTS.md)及[配置目录](../../sr_experiments/training/experiment_catalog.json)：prepare输出可执行JSON和26项queue状态；未解析B/C/FFN依赖不生成假定配置。记录完整时可生成26份，机制3项需显式纳入；ready表示配置就绪，不冒称前序实验已经完成。
+- [调度](../../sr_experiments/training/scheduler.py)与训练器：成功更新驱动MultiStep、严格调度/Adam/中心/RNG恢复；验证点写恢复状态，anchors_and_latest仅清理本session已验证非锚点旧权重，保留来源SHA及所有验证CSV，跨session/未知/未验证文件保留。
+- [模型工厂](../../sr_experiments/training/model.py)及[固定排名适配](../../sr_experiments/training/variants.py)：R2/FFN/Fuse、L2/L6、固定首层排名和三倍率；公共层按全局深度初始化，粗分支同role同初值，门控保留0.1；原implementation参考源码未改。
+- [结果依赖](../../sr_experiments/training/decisions.py)：select-r1只消费完整最终DIV2K验证与匹配3090时序，原始数据重算；calibrate-ffn从头初始化R2/Fuse/FFN五宽度、训练来源启动中心、只前向计时，保存全部尝试并按距离规则选宽度。loader重新核对源文件、模型/配置/中心/时序，pilot/CPU记录不能解除formal依赖。
 - 训练诊断步记录coarse/gate/fusion/FFN梯度及系数，冻结验证诊断输出T/G/U幅值和融合记录；诊断与性能计时分开。formal启动复核协议、来源与依赖，不静默更改已开始运行。
 
 ### 两阶段审阅与能力使用

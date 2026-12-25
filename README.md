@@ -4,10 +4,13 @@
 
 ## 目录结构
 
+当前论文的超分辨率实验从 [sr_experiments/](sr_experiments/README.md) 运行。将整个目录复制到训练机即可使用其中的模型、配置、数据准备、训练和评测命令。
+
 ```text
 catanet_pfa/
 ├── README.md                     # 项目入口与资料索引
 ├── .gitignore                    # 编辑器、Python、LaTeX 临时文件规则
+├── sr_experiments/               # 当前论文的统一实验项目
 ├── thesis/                       # 毕业论文正文
 │   └── README.md                 # 写作与文件存放约定
 ├── proposal/                     # 开题材料
@@ -28,7 +31,7 @@ catanet_pfa/
 │       ├── svg/                  # SVG 矢量图
 │       ├── png/                  # PNG 图片
 │       └── archive/              # 已有幻灯片提取图片
-└── CAPANet/                      # 模型代码与实验配置
+└── CAPANet/                      # 开题版模型代码与实验配置
     ├── .gitignore                # 数据集、权重、训练输出规则
     ├── basicsr/
     ├── options/
@@ -51,7 +54,8 @@ catanet_pfa/
 | 文献阅读与选型 | [CATANet 介绍](references/notes/catanet介绍.md)、[DPR 模块 baseline 论文列表](references/notes/DPR模块baseline论文列表.md) |
 | 参考论文实验数据 | [Baseline 实验数据](references/notes/Baseline实验数据.md)、[Baseline 消融实验数据](references/notes/Baseline_Ablation实验数据.md) |
 | 配图资料 | [配图目录说明](assets/figures/README.md)、[效果图清单](assets/figures/效果图清单.md)、[效果图生图提示词](assets/figures/效果图生图提示词.md) |
-| 训练与测试代码 | [CAPANet 使用说明](CAPANet/README.md) |
+| 当前训练与测试代码 | [统一实验项目](sr_experiments/README.md) |
+| 开题版训练与测试代码 | [CAPANet 使用说明](CAPANet/README.md) |
 
 两份 Baseline 数据文档汇总的是参考论文中的结果，存放在 `references/notes/`。本课题的实验设计、执行流程与结果文档存放在 `research/experiments/`。
 
@@ -61,7 +65,7 @@ catanet_pfa/
 - 新增参考论文 PDF 放在 `references/papers/`，提取文本放在 `references/extracted/`，阅读笔记放在 `references/notes/`。
 - 方法设计资料放在 `research/method/`，实验说明、整理后的结果表和实验记录放在 `research/experiments/`。
 - 配图源文件和用于正文的导出图片统一放在 `assets/figures/` 对应格式目录。各份文稿通过相对路径引用。
-- 在项目根目录执行 `cd CAPANet` 后运行训练与测试命令；数据集和权重路径按实际运行环境填写。
+- 在工作区执行 `cd sr_experiments` 后运行当前实验；开题版实验的入口为 `CAPANet/`。
 
 ## Git 管理约定
 

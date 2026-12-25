@@ -2,7 +2,7 @@
 
 后续R2参考实现已交付，见 [R2说明](README-r2.md)；本页保留R1版本接口与证据边界。
 
-[r1_progressive.py](r1_progressive.py)在独立模块中实现R0、R1-A/B/C的共同前向、渐进选择及中心状态接口，复用[R1-A基础算子](r1_reference.py)。本轮只以合成输入验证CPU/FP32正确性；原有R1-A代码和验证报告保留，新增A路径与其输出和输入梯度逐元素一致。
+[r1_progressive.py](../../sr_experiments/implementation/r1_progressive.py)在独立模块中实现R0、R1-A/B/C的共同前向、渐进选择及中心状态接口，复用[R1-A基础算子](../../sr_experiments/implementation/r1_reference.py)。本轮只以合成输入验证CPU/FP32正确性；原有R1-A代码和验证报告保留，新增A路径与其输出和输入梯度逐元素一致。
 
 ## 运行与配置
 

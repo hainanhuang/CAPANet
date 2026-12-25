@@ -10,9 +10,9 @@
 
 ## 当前交付
 
-- [r1_reference.py](r1_reference.py)：阶段路由、逐图候选、每层注意力/局部/FFN、倍率头，以及显式调试检查点。
+- [r1_reference.py](../../sr_experiments/implementation/r1_reference.py)：阶段路由、逐图候选、每层注意力/局部/FFN、倍率头，以及显式调试检查点。
 - [r1_a_debug.json](r1_a_debug.json)：×4、48 通道、12 层、4 头、FFN 96、16 中心、B=32、h=8、3×4 阶段，无收缩；包括数值、初始化及随机流约定。
-- [verify_r1_reference.py](verify_r1_reference.py)：六组可复跑检查；显式稠密掩码参照使用相同候选身份，核对输出及反向。
+- [verify_r1_reference.py](../../sr_experiments/implementation/verify_r1_reference.py)：六组可复跑检查；显式稠密掩码参照使用相同候选身份，核对输出及反向。
 - [机器可读报告](artifacts/r1_a_verification.json)：环境、配置、源码哈希、人工样本、分层量级与梯度、误差及状态检查。
 
 ## 复跑
